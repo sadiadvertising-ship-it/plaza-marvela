@@ -21,20 +21,24 @@ window.MARVELA = {
     { id: "cheers", nombre: "Pizzería Cheers", categoria: "Pizzería", local: "K-01",
       ig: "cheerspizza", estado: "proximamente", logo: "logos/cheers.webp", fondo: "#ffffff",
       carta: null },
-    { id: "chiles", nombre: "Chile's", categoria: "Comida mexicana", local: "",
-      ig: "chiles.co", estado: "abierto", logo: "logos/chiles.webp", fondo: "#ffffff",
-      carta: null },
     { id: "jabali", nombre: "Jabalí Texas BBQ", categoria: "Texas BBQ", local: "M-01",
       ig: "jabalitexasbbq", estado: "abierto", logo: "logos/jabali.webp", fondo: "#ffffff",
       carta: null },
-    { id: "alitamente", nombre: "Alitamente", categoria: "Alitas", local: "",
+    { id: "alitamente", nombre: "Alitamente", categoria: "Alitas", local: "M-02",
       ig: "alitamentepop", estado: "abierto", logo: "logos/alitamente.webp", fondo: "#ffffff",
       carta: null },
-    { id: "casa-del-perro", nombre: "La Casa del Perro", categoria: "Comidas rápidas", local: "",
-      ig: "lacasadelperropopayan", estado: "abierto", logo: "logos/casa-del-perro.webp", fondo: "#1e1c1d",
-      carta: null },
-    { id: "crepes", nombre: "Crepes", categoria: "Crepes", local: "T-01",
+    { id: "crepes", nombre: "Crepes", categoria: "Crepes", local: "M-03",
       ig: "", estado: "abierto", logo: "logos/crepes.webp", fondo: "#000000",
+      carta: null },
+    { id: "chiles", nombre: "Chile's", categoria: "Comida mexicana", local: "M-04",
+      ig: "chiles.co", estado: "abierto", logo: "logos/chiles.webp", fondo: "#ffffff",
+      carta: null },
+    /* Go Papa: sin logo, categoría ni IG todavía (logo:"" muestra el nombre en letras) */
+    { id: "go-papa", nombre: "Go Papa", categoria: "", local: "M-05",
+      ig: "", estado: "abierto", logo: "", fondo: "#3c3d37",
+      carta: null },
+    { id: "casa-del-perro", nombre: "La Casa del Perro", categoria: "Comidas rápidas", local: "M-06",
+      ig: "lacasadelperropopayan", estado: "abierto", logo: "logos/casa-del-perro.webp", fondo: "#1e1c1d",
       carta: null }
   ]
 };
@@ -76,8 +80,8 @@ window.PLANO = {
   servicios: [
     {nombre:"Oficina", x:490, y:405, w:166, h:100},
     {nombre:"Admón.",  x:490, y:512, w:166, h:123},
-    {nombre:"Tarima",  x:497, y:648, w:159, h:72, etiqueta:true},
-    {nombre:"Baños",   x:664, y:512, w:166, h:135, etiqueta:true}
+    {nombre:"Tarima",  x:497, y:648, w:159, h:72},
+    {nombre:"Baños",   x:664, y:512, w:166, h:135}
   ],
   decks: [
     {x:566,y:181,w:92,h:155},{x:900,y:181,w:82,h:155},
@@ -99,6 +103,12 @@ window.PLANO = {
   mesasCuadradas: [
     [500,768],[580,768],[500,858],[580,858],[500,948],[580,948],
     [500,1038],[580,1038],[500,1140],[580,1140]
+  ],
+  /* zonas que todavía no abren: se ven en gris con «Próximamente» */
+  proximamente: [
+    {texto:"Próximamente", x:882, y:735, grande:true},
+    {texto:"Próximamente", x:780, y:260},
+    {texto:"Próximamente", x:1199, y:1247}
   ],
   etiquetas: [
     {texto:"Zona de mesas", x:355, y:510},
