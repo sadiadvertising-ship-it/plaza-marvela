@@ -17,9 +17,11 @@ window.MARVELA = {
   instagram: "marvelaplaza",
   direccion: "Cra. 7 con Calle 10 Norte · detrás del parque Carantanta · Popayán",
 
-  /* franja de la inauguración (hora de Colombia). Antes del día: cuenta regresiva;
-     el día: «hoy»; desde «hasta» deja de salir sola. */
-  inauguracion: { dia: "2026-12-19", hasta: "2026-12-20T00:00:00-05:00" },
+  /* franja de la inauguración (hora de Colombia). La inauguración es cuando abra Cheers
+     y todavía no tiene fecha (Diego, 14-dic): mientras sea null, la franja no sale.
+     Cuando haya fecha: { dia: "AAAA-MM-DD", hasta: "<día siguiente>T00:00:00-05:00" }.
+     Antes del día muestra cuenta regresiva, el día dice «hoy» y desde «hasta» deja de salir. */
+  inauguracion: null,
 
   marcas: [
     { id: "cheers", nombre: "Pizzería Cheers", categoria: "Pizzería", local: "K-01",

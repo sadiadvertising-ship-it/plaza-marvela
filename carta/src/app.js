@@ -46,8 +46,9 @@ const ESTRELLA = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c.5 4
   /* días que faltan, contados en la hora de Colombia */
   const hoyCO = new Date(ahora.getTime() - 5 * 3600e3).toISOString().slice(0, 10);
   const faltan = Math.round((Date.parse(I.dia) - Date.parse(hoyCO)) / 864e5);
+  const fecha = new Date(I.dia + "T12:00:00-05:00").toLocaleDateString("es-CO", { weekday: "long", day: "numeric", month: "long", timeZone: "America/Bogota" });
   const texto = faltan <= 0 ? "Hoy es la inauguración de MarVela"
-    : faltan === 1 ? "Mañana sábado 19 es la inauguración" : `Inauguración el sábado 19 · faltan ${faltan} días`;
+    : faltan === 1 ? `Mañana, ${fecha}, es la inauguración` : `Inauguración el ${fecha} · faltan ${faltan} días`;
   f.innerHTML = ESTRELLA + `<span>${esc(texto)}</span>`;
   f.hidden = false;
 })();
