@@ -27,15 +27,321 @@ window.MARVELA = {
     { id: "alitamente", nombre: "Alitamente", categoria: "Alitas", local: "M-02",
       ig: "alitamentepop", estado: "abierto", logo: "logos/alitamente.webp", fondo: "#ffffff",
       carta: null },
+    /* carta de Crepes: transcrita de «carta canva.pdf» que mandó Fer el 14-dic (copia en MarVela/cartas/crepes/) */
     { id: "crepes", nombre: "Crepes", categoria: "Crepes", local: "M-03",
       ig: "", estado: "abierto", logo: "logos/crepes.webp", fondo: "#000000",
-      carta: null },
+      carta: [
+        {
+          "seccion": "Los infaltables",
+          "items": [
+            {
+              "nombre": "Crepe de Pollo y Champiñones",
+              "desc": "Tiernos trozos de pechuga de pollo salteados con champiñones en una suave y aromática salsa al vino blanco.",
+              "precio": "$24.000"
+            },
+            {
+              "nombre": "Crepe Hawaiano",
+              "desc": "El equilibrio perfecto entre dulce y salado con pechuga de pollo, jamón, piña calada, queso derretido, salsa miel mostaza y un toque de orégano.",
+              "precio": "$20.000"
+            },
+            {
+              "nombre": "Crepe Campestre de Pollo",
+              "desc": "Pollo desmechado, maicitos dulces, maduritos en su punto, aguacate fresco y queso, realzados con crema agria al cilantro.",
+              "precio": "$24.000"
+            },
+            {
+              "nombre": "Crepe Trío Clásico",
+              "desc": "La combinación infalible de jamón seleccionado, champiñones frescos y queso fundido, bañados en nuestra cremosa salsa bechamel.",
+              "precio": "$20.000"
+            },
+            {
+              "nombre": "Crepe César",
+              "desc": "Pechuga de pollo a la plancha, tocineta crocante, tomate Cherry confitado, queso fundido y nuestra clásica salsa César de la casa.",
+              "precio": "$24.000"
+            }
+          ]
+        },
+        {
+          "seccion": "Pollo y vegetales",
+          "items": [
+            {
+              "nombre": "Crepe Primavera con Pollo",
+              "desc": "Una opción ligera y llena de sabor con pechuga de pollo, vegetales salteados, champiñones, espinaca, tomate cherry y queso en salsa rosa italiana.",
+              "precio": "$22.000"
+            },
+            {
+              "nombre": "Crepe Oriental Maracuyá",
+              "desc": "Exótica fusión de pechuga de pollo y champiñones salteados en una vibrante salsa artesanal de curry y maracuyá.",
+              "precio": "$23.000"
+            },
+            {
+              "nombre": "Crepe Huerta y Bosque (Vegetariano)",
+              "desc": "Deliciosa mezcla de champiñones, tomates secos, vegetales frescos de temporada y queso fundido con crema de ajo rostizado y reducción balsámica.",
+              "precio": "$22.000"
+            }
+          ]
+        },
+        {
+          "seccion": "Del mar",
+          "items": [
+            {
+              "nombre": "Crepe Marinero",
+              "desc": "Frescos camarones, anillos de calamar y palmitos salteados, bañados en una suave salsa cremosa de mariscos al vino blanco.",
+              "precio": "$30.000"
+            }
+          ]
+        },
+        {
+          "seccion": "Carnes, barril y parrilla",
+          "items": [
+            {
+              "nombre": "Crepe Lomo al Barril",
+              "desc": "Jugoso lomo asado al barril con queso derretido y una intensa salsa de pimienta verde que resalta su sabor ahumado.",
+              "precio": "$27.000"
+            },
+            {
+              "nombre": "Crepe Lomo del Huerto",
+              "desc": "Lomo asado al barril acompañado de tomate cherry confitado, espinaca fresca, champiñones y queso en crema de parmesano y albahaca.",
+              "precio": "$28.000"
+            },
+            {
+              "nombre": "Crepe Pulled Pork & Maracuyá BBQ",
+              "desc": "Cerdo desmechado de cocción lenta al vino tinto con queso, bañado en BBQ artesanal de maracuyá y coronado con crocante de chicharrón.",
+              "precio": "$25.000"
+            },
+            {
+              "nombre": "Crepe Costilla Ahumada",
+              "desc": "Suave carne de costilla desmechada con queso fundido y nuestra salsa BBQ especial de panela y café.",
+              "precio": "$25.000"
+            },
+            {
+              "nombre": "Crepe Mil y Humo",
+              "desc": "Bondiola al barril desmechada, queso mozzarella fundido, tomates secos y salsa de miel mostaza.",
+              "precio": "$25.000"
+            },
+            {
+              "nombre": "Crepe de Carnes",
+              "desc": "Para los amantes de la carne. Una jugosa mezcla de carne con tocineta ahumada y salsa.",
+              "precio": "$25.000"
+            },
+            {
+              "nombre": "Crepe Criollo",
+              "desc": "Todo el sabor de nuestra tierra con carne seleccionada, chorizo artesanal, maduritos, maíz tierno y queso en salsa de hogao cremoso.",
+              "precio": "$26.000"
+            },
+            {
+              "nombre": "Crepe Montañero",
+              "desc": "Una explosión de sabor con carne, chicharrón crocante, chorizo, maduritos, aguacate y queso con salsa fresca de cilantro.",
+              "precio": "$27.000"
+            },
+            {
+              "nombre": "Crepe Parrillada",
+              "desc": "Pollo y carne asados a la parrilla, tocineta, champiñones y queso fundido, acompañados de salsa BBQ y guacamole fresco.",
+              "precio": "$25.000"
+            },
+            {
+              "nombre": "Crepe Smash",
+              "desc": "Todo el sabor de una hamburguesa artesanal con carne a la parrilla, tocineta, costilla desmechada, queso, cebolla crujiente y salsa especial de la casa.",
+              "precio": "$28.000"
+            },
+            {
+              "nombre": "Crepe Mixto Especial",
+              "desc": "Generosa mezcla de carne, jamón, queso, maíz dulce, piña, lechuga fresca y tomate con salsa rosada de la casa.",
+              "precio": "$24.000"
+            }
+          ]
+        },
+        {
+          "seccion": "Crepes dulces",
+          "items": [
+            {
+              "nombre": "Crepe Bosque Rojo",
+              "desc": "Dulce combinación de arándanos, fresas y cerezas bañadas en coulis de frutos rojos, acompañado de helado y crema chantilly.",
+              "precio": "$24.000"
+            },
+            {
+              "nombre": "Crepe Explosión Oreo",
+              "desc": "Abundante Nutella y galleta Oreo triturada, servido con bola de helado, crema chantilly y hilos de chocolate oscuro.",
+              "precio": "$22.000"
+            },
+            {
+              "nombre": "Sushi Crepe Frutal",
+              "desc": "Divertidos rollitos de crepe rellenos de Nutella, mango, fresa y banano, decorados con crema chantilly y salsa de arequipe.",
+              "precio": "$20.000"
+            },
+            {
+              "nombre": "Fettuccine Crepe",
+              "desc": "Finas tiras de crepe bañadas en crema de leche y Nutella, acompañadas de durazno, fresa, banano, trozos de Oreo, almendras y helado, decorado con leche en polvo.",
+              "precio": "$24.000"
+            },
+            {
+              "nombre": "Cheesecake",
+              "desc": "Crema de queso, fresas frescas y galleta triturada.",
+              "precio": "$20.000"
+            },
+            {
+              "nombre": "Dulce Pecado",
+              "desc": "Oreo, Nutella, galleta fresa y salsa de chocolate blanco aparte en forma de sushi.",
+              "precio": "$20.000"
+            },
+            {
+              "nombre": "Dulce Tentación",
+              "desc": "Trozos de fresa, banano acompañados de queso y chocolate rallado blanco o negro.",
+              "precio": "$22.000"
+            },
+            {
+              "nombre": "Tropical",
+              "desc": "Fresa, mango y banano con arequipe y nata.",
+              "precio": "$20.000"
+            }
+          ]
+        },
+        {
+          "seccion": "Entradas",
+          "items": [
+            {
+              "nombre": "Tentación Marina",
+              "desc": "4 unidades. Canastitas de plátano rellenas de guacamole con mariscos.",
+              "precio": "$20.000"
+            },
+            {
+              "nombre": "Tentación del Barril",
+              "desc": "4 unidades. Crujientes canastitas de plátano verde, rellenas de guacamole fresco y bondiola de cerdo al barril, desmechada y bañada en su salsa especial.",
+              "precio": "$20.000"
+            },
+            {
+              "nombre": "Papas Coins del Barril",
+              "desc": "Bondiola de cerdo al barril, guacamole fresco y un toque de salsa BBQ de la casa.",
+              "precio": "$18.000"
+            },
+            {
+              "nombre": "Papas Coins Especiales",
+              "desc": "Salchicha, mozzarella, tocineta crocante y salsa especial.",
+              "precio": "$16.000"
+            }
+          ]
+        },
+        {
+          "seccion": "Limonadas",
+          "items": [
+            {
+              "nombre": "Natural",
+              "precio": "$8.000"
+            },
+            {
+              "nombre": "Coco",
+              "precio": "$12.000"
+            },
+            {
+              "nombre": "Cereza",
+              "precio": "$12.000"
+            }
+          ]
+        },
+        {
+          "seccion": "Sodas",
+          "items": [
+            {
+              "nombre": "Frutos rojos",
+              "precio": "$12.000"
+            },
+            {
+              "nombre": "Frutos amarillos",
+              "precio": "$12.000"
+            },
+            {
+              "nombre": "Cereza",
+              "precio": "$12.000"
+            }
+          ]
+        },
+        {
+          "seccion": "Cervezas",
+          "items": [
+            {
+              "nombre": "Club",
+              "precio": "$8.000"
+            },
+            {
+              "nombre": "Poker",
+              "precio": "$8.000"
+            },
+            {
+              "nombre": "Corona",
+              "precio": "$10.000"
+            }
+          ]
+        },
+        {
+          "seccion": "Bebidas calientes",
+          "items": [
+            {
+              "nombre": "Aromática",
+              "precio": "$4.000"
+            },
+            {
+              "nombre": "Café",
+              "precio": "$5.000"
+            },
+            {
+              "nombre": "Milo",
+              "precio": "$6.000"
+            },
+            {
+              "nombre": "Chocolate",
+              "precio": "$6.000"
+            }
+          ]
+        },
+        {
+          "seccion": "Jugos naturales de temporada",
+          "items": [
+            {
+              "nombre": "En agua",
+              "precio": "$8.000"
+            },
+            {
+              "nombre": "En leche",
+              "precio": "$12.000"
+            },
+            {
+              "nombre": "Milo frío",
+              "precio": "$8.000"
+            }
+          ]
+        },
+        {
+          "seccion": "Otras bebidas",
+          "items": [
+            {
+              "nombre": "Agua",
+              "precio": "$4.000"
+            },
+            {
+              "nombre": "Soda",
+              "precio": "$4.500"
+            },
+            {
+              "nombre": "Jugo Hit",
+              "precio": "$5.500"
+            },
+            {
+              "nombre": "Gaseosa Coca-Cola",
+              "precio": "$5.500"
+            },
+            {
+              "nombre": "Gaseosa Postobón",
+              "precio": "$5.500"
+            }
+          ]
+        }
+      ] },
     { id: "chiles", nombre: "Chile's", categoria: "Comida mexicana", local: "M-04",
       ig: "chiles.co", estado: "abierto", logo: "logos/chiles.webp", fondo: "#ffffff",
       carta: null },
-    /* Go Papa: sin logo, categoría ni IG todavía (logo:"" muestra el nombre en letras) */
+    /* Go Papa: logo de Fer (14-dic); falta categoría e IG */
     { id: "go-papa", nombre: "Go Papa", categoria: "", local: "M-05",
-      ig: "", estado: "abierto", logo: "", fondo: "#3c3d37",
+      ig: "", estado: "abierto", logo: "logos/go-papa.webp", fondo: "#000000",
       carta: null },
     { id: "casa-del-perro", nombre: "La Casa del Perro", categoria: "Comidas rápidas", local: "M-06",
       ig: "lacasadelperropopayan", estado: "abierto", logo: "logos/casa-del-perro.webp", fondo: "#1e1c1d",

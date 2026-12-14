@@ -362,7 +362,7 @@ function crearMapa3D(el) {
       const a = marcas[i], b = marcas[j];
       const cruzan = Math.abs(a.sx - b.sx) < (a.ww + b.ww) / 2 + 4;
       const sep = (b.sy + b.dy) - (a.sy + a.dy);
-      if (cruzan && sep < 34) a.dy -= 34 - sep;
+      if (cruzan && sep < 44) a.dy -= 44 - sep;
     }
     for (const p of pines) {
       const ancho = (p.ww || p.el.offsetWidth || 60) / 2 + 4;   // que no se salga por los lados
