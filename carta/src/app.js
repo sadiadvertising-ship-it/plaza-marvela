@@ -20,6 +20,7 @@ const localPorId = Object.fromEntries(P.locales.map((l) => [l.id, l]));
 
 /* ---------------------------------------------------------------- textos */
 const CANDADO = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7.5" rx="1.5" fill="currentColor"/><path d="M5.2 7V5.2a2.8 2.8 0 0 1 5.6 0V7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+const WC = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="4.5" cy="2.6" r="1.6" fill="currentColor"/><circle cx="11.5" cy="2.6" r="1.6" fill="currentColor"/><path d="M3 5.2h3v5H5.2V15H3.8v-4.8H3zM9.6 5.2h3.8l1.2 5.2h-1.4V15h-3.4v-4.6H8.4z" fill="currentColor"/></svg>';
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 function donde(l) {
   if (!l) return "";
@@ -36,8 +37,10 @@ const logo = (m, alt = "") => m.logo
 const sub = (m, l) => [m.categoria, l ? donde(l) : ""].filter(Boolean).map(esc).join(" · ");
 
 /* ---------------------------------------------------------------- lista */
+/* las que ya venden van primero; las que todavía no abren, al final (orden de datos.js dentro de cada grupo) */
+const orden = [...D.marcas].sort((a, b) => (a.estado === "proximamente") - (b.estado === "proximamente"));
 const lista = document.getElementById("lista");
-lista.innerHTML = D.marcas.map((m) => {
+lista.innerHTML = orden.map((m) => {
   const l = localPorId[m.local];
   const chip = m.estado === "proximamente" ? '<span class="chip">Próximamente</span>' : "";
   return `<li><button class="fila" data-id="${m.id}">
@@ -51,11 +54,39 @@ lista.addEventListener("click", (e) => {
   abrir(b.dataset.id, { volar: true });
 });
 
+/* fila de logos bajo el mapa */
+const ruta = document.getElementById("ruta");
+ruta.innerHTML = orden.map((m) => `<button type="button" data-id="${m.id}"${m.estado === "proximamente" ? ' class="pr"' : ""}>
+  <span class="ruta__logo" style="background:${m.fondo}">${logo(m)}</span><span>${esc(m.nombre.replace("Pizzería ", "").replace(" Texas BBQ", ""))}</span></button>`).join("");
+ruta.addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  abrir(b.dataset.id, { volar: true });
+});
+
 /* ---------------------------------------------------------------- hoja (carta) */
 const hoja = document.getElementById("hoja"), hojaCont = document.getElementById("hoja-cont");
 let abierta = null;
-function abrir(id, { volar } = {}) {
-  const m = D.marcas.find((x) => x.id === id); if (!m) return;
+const existe = (id) => D.marcas.some((m) => m.id === id);
+/* El botón «atrás» del celular cierra la carta: abrir agrega una entrada al historial
+   y todo cierre pasa por history.back(); el cierre de verdad lo hace el popstate. */
+function abrir(id, op = {}) {
+  if (!existe(id)) return;
+  if (history.state && history.state.hoja) history.replaceState({ hoja: id }, "", "#" + id);
+  else history.pushState({ hoja: id }, "", "#" + id);
+  mostrar(id, op);
+}
+function cerrar() {
+  if (!abierta) return;
+  if (history.state && history.state.hoja) history.back();
+  else ocultar();
+}
+addEventListener("popstate", () => {
+  const id = location.hash.slice(1);
+  if (existe(id)) { if (id !== abierta) mostrar(id, { volar: true }); }
+  else ocultar();
+});
+function mostrar(id, { volar } = {}) {
+  const m = D.marcas.find((x) => x.id === id);
   abierta = id;
   const l = localPorId[m.local];
   const ig = m.ig ? `<a class="btn btn--claro" href="https://instagram.com/${m.ig}" target="_blank" rel="noopener">Instagram @${esc(m.ig)}</a>` : "";
@@ -66,40 +97,98 @@ function abrir(id, { volar } = {}) {
     const tam = (it) => it.tamanos ? `<div class="tam">${it.tamanos.map(([n, v]) => `<span>${esc(n)} <b>${esc(v)}</b></span>`).join("")}</div>` : "";
     /* atajos a las secciones cuando la carta es larga */
     const atajos = m.carta.length > 3 ? `<nav class="atajos">${m.carta.map((s, i) => `<button type="button" data-sec="${i}">${esc(s.seccion)}</button>`).join("")}</nav>` : "";
+    const foto = (it) => it.foto ? `<span class="foto"><img src="${esc(it.foto)}" alt="" width="96" height="64" loading="lazy" decoding="async"></span>` : "";
     cuerpo = atajos + m.carta.map((s, i) => `<section class="sec" id="sec-${i}"><h3>${esc(s.seccion)}</h3>${s.nota ? `<p class="sec__nota">${esc(s.nota)}</p>` : ""}<ul>` +
-      s.items.map((it) => `<li><div class="it"><span class="it__n">${esc(it.nombre)}</span>${it.precio ? `<span class="it__p">${esc(it.precio)}</span>` : ""}</div>${it.desc ? `<p>${esc(it.desc)}</p>` : ""}${tam(it)}</li>`).join("") +
+      s.items.map((it) => `<li><div><div class="it"><span class="it__n">${esc(it.nombre)}</span>${it.precio ? `<span class="it__p">${esc(it.precio)}</span>` : ""}</div>${it.desc ? `<p>${esc(it.desc)}</p>` : ""}${tam(it)}</div>${foto(it)}</li>`).join("") +
       `</ul></section>`).join("");
   } else {
     cuerpo = `<p class="aviso">Estamos subiendo la carta de ${esc(m.nombre)}.${m.ig ? " Mientras tanto, vea sus platos en Instagram." : ""}</p>`;
   }
+  /* cómo se pide (Diego, 14-dic): en el local de cada marca */
+  const pedido = m.estado !== "proximamente" && l
+    ? `<div class="pedido"><span>Se pide y se paga en el local de ${esc(m.nombre)}.</span><button type="button" id="ver-local">Ver dónde queda</button></div>` : "";
   hojaCont.innerHTML = `
     <div class="h-cab">
       <span class="h-logo" style="background:${m.fondo}">${logo(m, m.nombre)}</span>
       <div><h2>${esc(m.nombre)}</h2><p>${sub(m, l)}</p></div>
     </div>
+    ${pedido}
     ${cuerpo}
     <div class="h-acc">${ig}</div>`;
   hoja.hidden = false;
+  panel.style.transform = "";
   requestAnimationFrame(() => hoja.classList.add("on"));
-  history.replaceState(null, "", "#" + id);
+  ruta.querySelectorAll("button").forEach((b) => b.classList.toggle("sel", b.dataset.id === id));
   if (mapa) mapa.resaltar(m.local, volar);
-  hoja.querySelector(".h-panel").scrollTop = 0;
+  panel.scrollTop = 0; secAct = -1;
+  const nav0 = hojaCont.querySelector(".atajos button"); if (nav0) nav0.classList.add("act"), (secAct = 0);
   document.getElementById("cerrar").focus({ preventScroll: true });
 }
-function cerrar() {
+let dejarMarcado = false;
+function ocultar() {
   if (!abierta) return;
   abierta = null;
   hoja.classList.remove("on");
+  panel.style.transform = "";
   setTimeout(() => { if (!abierta) hoja.hidden = true; }, 260);
-  history.replaceState(null, "", location.pathname);
-  if (mapa) mapa.resaltar(null);
+  if (!dejarMarcado) {
+    ruta.querySelectorAll("button").forEach((b) => b.classList.remove("sel"));
+    if (mapa) mapa.resaltar(null);
+  }
+  dejarMarcado = false;
 }
+const panel = hoja.querySelector(".h-panel");
 document.getElementById("cerrar").addEventListener("click", cerrar);
 hojaCont.addEventListener("click", (e) => {
+  if (e.target.closest("#ver-local")) {            // cierra la carta y deja el local marcado en el mapa
+    dejarMarcado = true; cerrar();
+    caja.scrollIntoView({ behavior: "smooth", block: "start" });
+    return;
+  }
   const b = e.target.closest("[data-sec]"); if (!b) return;
-  const panel = hoja.querySelector(".h-panel"), sec = document.getElementById("sec-" + b.dataset.sec);
+  const sec = document.getElementById("sec-" + b.dataset.sec);
   const nav = hojaCont.querySelector(".atajos");
   panel.scrollTo({ top: sec.offsetTop - (nav ? nav.offsetHeight : 0) - 8, behavior: "smooth" });
+});
+
+/* atajos: se marca la sección en la que va el cliente */
+let secAct = -1;
+panel.addEventListener("scroll", () => {
+  const nav = hojaCont.querySelector(".atajos"); if (!nav) return;
+  const tope = panel.scrollTop + nav.offsetHeight + 24;
+  let i = 0;
+  hojaCont.querySelectorAll(".sec").forEach((s, k) => { if (s.offsetTop <= tope) i = k; });
+  if (i === secAct) return;
+  secAct = i;
+  const bs = nav.querySelectorAll("button");
+  bs.forEach((b, k) => b.classList.toggle("act", k === i));
+  nav.scrollTo({ left: bs[i].offsetLeft - 18, behavior: "smooth" });   // scrollTo y no scrollIntoView: no mueve la hoja
+}, { passive: true });
+
+/* deslizar hacia abajo para cerrar: solo cuando la carta está arriba del todo */
+let arr = null;
+panel.addEventListener("touchstart", (e) => {
+  if (e.touches.length !== 1 || e.target.closest(".atajos")) { arr = null; return; }
+  arr = { y0: e.touches[0].clientY, x0: e.touches[0].clientX, dy: 0, activo: false, top: panel.scrollTop <= 0 };
+}, { passive: true });
+panel.addEventListener("touchmove", (e) => {
+  if (!arr) return;
+  const dy = e.touches[0].clientY - arr.y0, dx = e.touches[0].clientX - arr.x0;
+  if (!arr.activo) {
+    if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) { arr = null; return; }   // gesto de lado
+    if (dy < -4 || !arr.top) { arr = null; return; }                                // está leyendo la carta
+    if (dy < 8) return;
+    arr.activo = true; panel.classList.add("arrastre");
+  }
+  e.preventDefault();
+  arr.dy = Math.max(0, dy);
+  panel.style.transform = `translateY(${arr.dy}px)`;
+}, { passive: false });
+panel.addEventListener("touchend", () => {
+  if (!arr || !arr.activo) { arr = null; return; }
+  panel.classList.remove("arrastre");
+  if (arr.dy > 110) cerrar(); else panel.style.transform = "";
+  arr = null;
 });
 hoja.addEventListener("click", (e) => { if (e.target === hoja) cerrar(); });
 addEventListener("keydown", (e) => { if (e.key === "Escape") cerrar(); });
@@ -110,11 +199,10 @@ let mapa = null;
 try { mapa = crearMapa3D(caja); } catch (err) { console.warn("Sin 3D:", err); mapa = crearMapa2D(caja); }
 
 const inicial = location.hash.slice(1);
-if (inicial && D.marcas.some((m) => m.id === inicial)) setTimeout(() => abrir(inicial, { volar: true }), 350);
-addEventListener("hashchange", () => {
-  const id = location.hash.slice(1);
-  if (id && id !== abierta && D.marcas.some((m) => m.id === id)) abrir(id, { volar: true });
-});
+if (existe(inicial)) {
+  history.replaceState(null, "", location.pathname + location.search);
+  setTimeout(() => abrir(inicial, { volar: true }), 350);
+}
 
 /* ======================================================================= 3D */
 function crearMapa3D(el) {
@@ -130,8 +218,8 @@ function crearMapa3D(el) {
   el.prepend(renderer.domElement);
 
   const scene = new Scene();
-  scene.background = new Color("#e9e3d6");
-  scene.fog = new Fog("#e9e3d6", 90, 170);
+  scene.background = new Color("#2b2a25");
+  scene.fog = new Fog("#2b2a25", 70, 150);
 
   const camera = new PerspectiveCamera(36, 1, 0.5, 400);
   scene.add(new HemisphereLight("#fffaf0", "#b9ad94", 1.6));
@@ -261,7 +349,10 @@ function crearMapa3D(el) {
     capa.appendChild(b); pines.push({ el: b, p: anclas[l.id] });
   });
   P.servicios.filter((s) => s.etiqueta).forEach((s) => {
-    const t = document.createElement("span"); t.className = "rot"; t.textContent = s.nombre; capa.appendChild(t);
+    const t = document.createElement("span");
+    if (s.nombre === "Baños") { t.className = "wc"; t.innerHTML = WC + "Baños"; }
+    else { t.className = "rot"; t.textContent = s.nombre; }
+    capa.appendChild(t);
     pines.push({ el: t, p: new Vector3(X(s.x + s.w / 2), s.nombre === "Tarima" ? 1.2 : 3.1, Z(s.y + s.h / 2)) });
   });
   (P.proximamente || []).forEach((s) => {
@@ -281,14 +372,18 @@ function crearMapa3D(el) {
   controls.minDistance = 14; controls.maxDistance = 110;
   controls.screenSpacePanning = false;
 
-  /* arranca mirando el costado de los contenedores, donde están las cocinas abiertas */
-  const vista0 = { target: new Vector3(-7.5, 0, 0.5), dir: new Vector3(0.35, 1.3, 1).normalize() };
+  /* arranca mirando desde el oriente hacia la fila de contenedores: así las 7 cocinas
+     quedan de lado a lado en la pantalla (medido en 390×844 y 360×640) */
+  const vista0 = { target: new Vector3(-12, 0, 2.5), dir: new Vector3(1, 1.4, 0.5).normalize(), ancho: 46, alto: 30 };
+  const vq = new URLSearchParams(location.search).get("vista");          // solo para ajustar el encuadre en pruebas
+  if (vq) { const n = vq.split(",").map(Number); vista0.target.set(n[0], 0, n[1]); vista0.dir.set(n[2], n[3], n[4]).normalize(); vista0.ancho = n[5]; }
   function encuadre() {
     const w = el.clientWidth, h = el.clientHeight;
     camera.aspect = w / h; camera.updateProjectionMatrix();
     renderer.setSize(w, h, false);
     const hfov = 2 * Math.atan(Math.tan((camera.fov * Math.PI) / 360) * camera.aspect);
-    return Math.max((34 / 2) / Math.tan(hfov / 2), 40);   // ~34 m de ancho a la vista
+    const vfov = (camera.fov * Math.PI) / 180;           // en pantallas anchas manda el alto
+    return Math.max((vista0.ancho / 2) / Math.tan(hfov / 2), (vista0.alto / 2) / Math.tan(vfov / 2), 30);
   }
   let dist0 = encuadre();
   camera.position.copy(vista0.target).addScaledVector(vista0.dir, dist0);
@@ -373,7 +468,7 @@ function crearMapa3D(el) {
     for (const q of marcas) { q.dy = 0; q.ww = q.el.offsetWidth || 120; }
     for (let i = 1; i < marcas.length; i++) for (let j = 0; j < i; j++) {
       const a = marcas[i], b = marcas[j];
-      const cruzan = Math.abs(a.sx - b.sx) < (a.ww + b.ww) / 2 + 4;
+      const cruzan = Math.abs(a.sx - b.sx) < (a.ww + b.ww) / 2 - 8;   // los círculos pueden montarse un poco
       const sep = (b.sy + b.dy) - (a.sy + a.dy);
       if (cruzan && sep < 44) a.dy -= 44 - sep;
     }
