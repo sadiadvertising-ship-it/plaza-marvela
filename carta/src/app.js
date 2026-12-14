@@ -36,6 +36,22 @@ const logo = (m, alt = "") => m.logo
   : `<b class="sinlogo">${esc(m.nombre)}</b>`;
 const sub = (m, l) => [m.categoria, l ? donde(l) : ""].filter(Boolean).map(esc).join(" · ");
 
+/* ---------------------------------------------------------------- inauguración */
+const ESTRELLA = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c.5 4.2 3.8 7.5 8 8-4.2.5-7.5 3.8-8 8-.5-4.2-3.8-7.5-8-8 4.2-.5 7.5-3.8 8-8z" fill="currentColor"/></svg>';
+(function franja() {
+  const I = D.inauguracion, f = document.getElementById("franja");
+  if (!I || !f) return;
+  const ahora = new Date();
+  if (ahora >= new Date(I.hasta)) return;
+  /* días que faltan, contados en la hora de Colombia */
+  const hoyCO = new Date(ahora.getTime() - 5 * 3600e3).toISOString().slice(0, 10);
+  const faltan = Math.round((Date.parse(I.dia) - Date.parse(hoyCO)) / 864e5);
+  const texto = faltan <= 0 ? "Hoy es la inauguración de MarVela"
+    : faltan === 1 ? "Mañana sábado 19 es la inauguración" : `Inauguración el sábado 19 · faltan ${faltan} días`;
+  f.innerHTML = ESTRELLA + `<span>${esc(texto)}</span>`;
+  f.hidden = false;
+})();
+
 /* ---------------------------------------------------------------- lista */
 /* las que ya venden van primero; las que todavía no abren, al final (orden de datos.js dentro de cada grupo) */
 const orden = [...D.marcas].sort((a, b) => (a.estado === "proximamente") - (b.estado === "proximamente"));
@@ -88,6 +104,8 @@ addEventListener("popstate", () => {
 function mostrar(id, { volar } = {}) {
   const m = D.marcas.find((x) => x.id === id);
   abierta = id;
+  /* cada carta abierta cuenta como una página aparte en Vercel Analytics (el plan Hobby no tiene eventos propios) */
+  if (window.va) window.va("pageview", { route: "/carta/[marca]", path: "/carta/" + id });
   const l = localPorId[m.local];
   const ig = m.ig ? `<a class="btn btn--claro" href="https://instagram.com/${m.ig}" target="_blank" rel="noopener">Instagram @${esc(m.ig)}</a>` : "";
   let cuerpo;

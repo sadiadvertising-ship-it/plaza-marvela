@@ -17,6 +17,10 @@ window.MARVELA = {
   instagram: "marvelaplaza",
   direccion: "Cra. 7 con Calle 10 Norte · detrás del parque Carantanta · Popayán",
 
+  /* franja de la inauguración (hora de Colombia). Antes del día: cuenta regresiva;
+     el día: «hoy»; desde «hasta» deja de salir sola. */
+  inauguracion: { dia: "2026-12-19", hasta: "2026-12-20T00:00:00-05:00" },
+
   marcas: [
     { id: "cheers", nombre: "Pizzería Cheers", categoria: "Pizzería", local: "K-01",
       ig: "cheerspizza", estado: "proximamente", logo: "logos/cheers.webp", fondo: "#ffffff",
