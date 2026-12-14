@@ -23,10 +23,333 @@ window.MARVELA = {
       carta: null },
     { id: "jabali", nombre: "Jabalí Texas BBQ", categoria: "Texas BBQ", local: "M-01",
       ig: "jabalitexasbbq", estado: "abierto", logo: "logos/jabali.webp", fondo: "#ffffff",
-      carta: null },
+      carta: [
+        {
+          "seccion": "Carnes",
+          "items": [
+            {
+              "nombre": "Brisket",
+              "precio": "",
+              "desc": "Jugoso pecho de res cubierto con el rub de la casa, ahumado lentamente durante 16 horas. Acompañado de coleslaw y papas a la francesa o corn bread.",
+              "tamanos": [
+                [
+                  "150 g",
+                  "$44.000"
+                ],
+                [
+                  "250 g",
+                  "$65.000"
+                ]
+              ]
+            },
+            {
+              "nombre": "Costillas St. Louis",
+              "precio": "",
+              "desc": "Tiernas costillas de cerdo ahumadas durante 8 horas, bañadas en nuestra salsa BBQ. Acompañado de coleslaw y papas a la francesa o corn bread.",
+              "tamanos": [
+                [
+                  "300 g",
+                  "$48.000"
+                ],
+                [
+                  "500 g",
+                  "$75.000"
+                ]
+              ]
+            },
+            {
+              "nombre": "Pulled Pork",
+              "precio": "",
+              "desc": "Carne de cerdo (pork shoulder o Boston butt) ahumada durante 12 horas, desmenuzada y marinada con el rub de la casa y nuestra salsa BBQ. Acompañado de coleslaw y papas a la francesa o corn bread.",
+              "tamanos": [
+                [
+                  "250 g",
+                  "$38.000"
+                ],
+                [
+                  "500 g",
+                  "$60.000"
+                ]
+              ]
+            },
+            {
+              "nombre": "Jamaican Jerk",
+              "precio": "$32.000",
+              "desc": "Pierna pernil de pollo ahumado estilo Caribbean Jerk a la perfección. Acompañado de coleslaw y papas a la francesa o corn bread."
+            }
+          ]
+        },
+        {
+          "seccion": "Bandejas",
+          "items": [
+            {
+              "nombre": "Dallas (2 personas)",
+              "precio": "$120.000",
+              "desc": "125 g de brisket ahumado, 300 g de costillas de cerdo St. Louis, 100 g de pulled pork, pierna pernil de pollo BBQ y 1 chorizo. Acompañado de coleslaw y papas a la francesa o corn bread."
+            },
+            {
+              "nombre": "Memphis (4 personas)",
+              "precio": "$240.000",
+              "desc": "250 g de brisket ahumado, 400 g de costillas de cerdo St. Louis, 300 g de pulled pork, 2 piernas pernil de pollo BBQ, 2 chorizos, 2 coleslaw, 2 corn bread y 2 acompañamientos. No incluye el maduro."
+            },
+            {
+              "nombre": "Pitmaster (6 personas)",
+              "precio": "$380.000",
+              "desc": "400 g de brisket ahumado, 600 g de costillas de cerdo St. Louis, 400 g de pulled pork, 3 piernas pernil de pollo BBQ, 4 chorizos, 4 coleslaw, 4 corn bread, 2 mac and cheese, 2 papas, 2 maduros y 2 postres."
+            }
+          ]
+        },
+        {
+          "seccion": "Sándwiches",
+          "items": [
+            {
+              "nombre": "Sándwich de brisket",
+              "precio": "$37.000",
+              "desc": "120 g de brisket ahumado, cebolla encurtida, pepinillos encurtidos, queso y salsa BBQ de la casa, con papas a la francesa."
+            },
+            {
+              "nombre": "Sándwich de pulled pork",
+              "precio": "$30.000",
+              "desc": "120 g de pulled pork, queso y coronado con coleslaw, con papas a la francesa."
+            },
+            {
+              "nombre": "Sándwich de panceta ahumada",
+              "precio": "$30.000",
+              "desc": "120 g de panceta ahumada y glaseada con un toque picante, queso y salsa, con papas a la francesa."
+            },
+            {
+              "nombre": "Hamburguesa",
+              "precio": "$37.000",
+              "desc": "220 g de carne de res seleccionada y ahumada, queso cheddar fundido, panceta ahumada, cebolla encurtida, pepinillos encurtidos y salsa, con papas a la francesa."
+            }
+          ]
+        },
+        {
+          "seccion": "Acompañamientos",
+          "items": [
+            {
+              "nombre": "Mac & Cheese (120 g)",
+              "precio": "$12.000",
+              "desc": "Macarrones cremosos horneados con salsa de queso cheddar."
+            },
+            {
+              "nombre": "Coleslaw (200 g)",
+              "precio": "$8.000",
+              "desc": "Ensalada de col y zanahoria rallada con aderezo cremoso."
+            },
+            {
+              "nombre": "Corn Bread",
+              "precio": "$10.000",
+              "desc": "Pan dulce de maíz con mantequilla y miel."
+            },
+            {
+              "nombre": "Mazorca",
+              "precio": "",
+              "desc": "Maíz tierno con mantequilla y sal.",
+              "tamanos": [
+                [
+                  "Sola",
+                  "$10.000"
+                ],
+                [
+                  "Con queso",
+                  "$12.000"
+                ],
+                [
+                  "Con takis",
+                  "$12.000"
+                ]
+              ]
+            },
+            {
+              "nombre": "Maduro",
+              "precio": "$12.000",
+              "desc": "Plátano maduro con salsa de guayaba y queso fresco rallado."
+            },
+            {
+              "nombre": "Papas a la francesa",
+              "precio": "$12.000"
+            },
+            {
+              "nombre": "Chorizo artesanal",
+              "precio": "$25.000",
+              "desc": "2 chorizos de receta artesanal de cerdo, ahumados a fuego lento, con leve toque picante. Acompañado de coleslaw y papas a la francesa o corn bread."
+            }
+          ]
+        },
+        {
+          "seccion": "Postre",
+          "items": [
+            {
+              "nombre": "Cheesecake de arándanos",
+              "precio": "$16.000"
+            }
+          ]
+        },
+        {
+          "seccion": "Bebidas",
+          "items": [
+            {
+              "nombre": "Coca-Cola lata",
+              "precio": "$6.500"
+            },
+            {
+              "nombre": "Coca-Cola Zero lata",
+              "precio": "$6.500"
+            },
+            {
+              "nombre": "Agua (gas)",
+              "precio": "$5.500"
+            },
+            {
+              "nombre": "Cerveza lata",
+              "precio": "$8.000"
+            },
+            {
+              "nombre": "Refajo",
+              "precio": "$8.000"
+            }
+          ]
+        }
+      ] },
     { id: "alitamente", nombre: "Alitamente", categoria: "Alitas", local: "M-02",
       ig: "alitamentepop", estado: "abierto", logo: "logos/alitamente.webp", fondo: "#ffffff",
-      carta: null },
+      carta: [
+        {
+          "seccion": "Alitas (6 unidades)",
+          "items": [
+            {
+              "nombre": "Alitamente Adictiva",
+              "precio": "$19.500",
+              "desc": "Alitas en nuestra salsa especial a base de piña: dulce, agridulce, un toque picante y una nota cítrica. Con crema de leche y cebollín. Acompañadas de una porción de papas a la francesa."
+            },
+            {
+              "nombre": "BBQ Picosa",
+              "precio": "$19.500",
+              "desc": "Alitas en salsa BBQ, dulce y con un toque de picor. Con salsa de queso cheddar, crema de leche y cebolla picada. Acompañadas de una porción de papas a la francesa."
+            },
+            {
+              "nombre": "BBQ",
+              "precio": "$19.500",
+              "desc": "Alitas en salsa BBQ, dulce y ahumada. Con salsa de queso cheddar, crema de leche y cebolla picada. Acompañadas de una porción de papas a la francesa."
+            },
+            {
+              "nombre": "Daniel San",
+              "precio": "$19.500",
+              "desc": "Alitas en salsa Danielsan: jugo de naranja fresco, ralladura de limón y especias como anís y clavo; cítrica, dulce y con un toque picante. Con crema de leche y cebollín. Acompañadas de una porción de papas a la francesa."
+            },
+            {
+              "nombre": "Limoncito con Ron",
+              "precio": "$19.500",
+              "desc": "Alitas en salsa de limón con zumo fresco, un toque de Bacardí Limón, ralladura de limón y eneldo. Con crema de leche y choclitos triturados. Acompañadas de una porción de papas a la francesa."
+            },
+            {
+              "nombre": "Mangolombia",
+              "precio": "$19.500",
+              "desc": "Alitas en salsa de pulpa de mango y especias, con infusión de chiles habaneros: dulce, cítrica y con un picante suave. Con crema de leche y cebollín. Acompañadas de una porción de papas a la francesa."
+            },
+            {
+              "nombre": "Beso Blanco",
+              "precio": "$26.000",
+              "desc": "Alitas en salsa blanca especiada de mantequilla, queso y crema de leche, con parmesano rallado, pimienta negra y cilantro o cebollín."
+            },
+            {
+              "nombre": "Pad Thai",
+              "precio": "$26.500",
+              "desc": "Alitas en salsa de inspiración tailandesa a base de tamarindo, con cebollín, cilantro, maní en trocitos y fideos de arroz crujientes. Con papitas."
+            }
+          ]
+        },
+        {
+          "seccion": "Otros platos",
+          "items": [
+            {
+              "nombre": "Bites de Panceta (300 g)",
+              "precio": "$26.500",
+              "desc": "Cubitos de panceta de cerdo cocidos y ahumados ocho horas, en salsa BBQ de la casa, con crema de leche y salsa de queso cheddar. Con papas a la francesa y cebollín."
+            },
+            {
+              "nombre": "Fingers de Pollo (5 unidades)",
+              "precio": "$26.500",
+              "desc": "Fingers de pollo apanados (300 g), con papas a la francesa y salsa Chick fil A."
+            }
+          ]
+        },
+        {
+          "seccion": "Complementos",
+          "items": [
+            {
+              "nombre": "Aros de cebolla (6 unidades)",
+              "precio": "$10.000"
+            },
+            {
+              "nombre": "Dedos de mozzarella (4 unidades)",
+              "precio": "$14.000"
+            },
+            {
+              "nombre": "Papas a la francesa",
+              "precio": "$6.500"
+            }
+          ]
+        },
+        {
+          "seccion": "Bebidas",
+          "items": [
+            {
+              "nombre": "Jugos de 16 oz: lulo, mango, maracumango, maracuyá, mora o piña",
+              "precio": "$8.000"
+            },
+            {
+              "nombre": "Limonada",
+              "precio": "$8.000"
+            },
+            {
+              "nombre": "Agua botella 400 ml",
+              "precio": "$4.000"
+            },
+            {
+              "nombre": "Coca-Cola 400 ml",
+              "precio": "$5.500"
+            },
+            {
+              "nombre": "Coca-Cola Zero 400 ml",
+              "precio": "$5.500"
+            },
+            {
+              "nombre": "Premio 400 ml",
+              "precio": "$5.500"
+            },
+            {
+              "nombre": "Quatro 400 ml",
+              "precio": "$5.500"
+            },
+            {
+              "nombre": "Jugo Hit (frutas tropicales, mora, mango, lulo o naranja piña)",
+              "precio": "$5.500"
+            },
+            {
+              "nombre": "Soda",
+              "precio": "$4.500"
+            },
+            {
+              "nombre": "Águila Light",
+              "precio": "$8.000"
+            },
+            {
+              "nombre": "Club Colombia Dorada",
+              "precio": "$8.000"
+            },
+            {
+              "nombre": "Poker botella",
+              "precio": "$8.000"
+            },
+            {
+              "nombre": "Gatorade",
+              "precio": "$5.000"
+            }
+          ]
+        }
+      ] },
     /* carta de Crepes: transcrita de «carta canva.pdf» que mandó Fer el 14-dic (copia en MarVela/cartas/crepes/) */
     { id: "crepes", nombre: "Crepes", categoria: "Crepes", local: "M-03",
       ig: "", estado: "abierto", logo: "logos/crepes.webp", fondo: "#000000",
@@ -338,14 +661,1154 @@ window.MARVELA = {
       ] },
     { id: "chiles", nombre: "Chile's", categoria: "Comida mexicana", local: "M-04",
       ig: "chiles.co", estado: "abierto", logo: "logos/chiles.webp", fondo: "#ffffff",
-      carta: null },
+      carta: [
+        {
+          "seccion": "Platos",
+          "items": [
+            {
+              "nombre": "Tacos de res y/o pollo",
+              "precio": "$25.900",
+              "desc": "3 tortillas de maíz (res o pollo), guacamole y chile."
+            },
+            {
+              "nombre": "Chile con carne",
+              "precio": "$25.900",
+              "desc": "Frijoles con carne molida, chile y totopos."
+            },
+            {
+              "nombre": "Bandeja ranchera",
+              "precio": "$35.000",
+              "desc": "Arroz, pico e gallo, frijol refrito, taco de res, enchilada mixta y burro de pollo."
+            },
+            {
+              "nombre": "Enchilada",
+              "precio": "$25.900",
+              "desc": "Dos tortillas de harina, con carne y/o pollo, queso, bañada en salsa chiles, tomate y lechuga."
+            },
+            {
+              "nombre": "Enchilada ranchera",
+              "precio": "$35.000",
+              "desc": "Enchilada con arroz mexicano, carne y/o pollo, ensalada acapulco y frijol refrito."
+            }
+          ]
+        },
+        {
+          "seccion": "Entradas",
+          "items": [
+            {
+              "nombre": "Nachos rancheros",
+              "precio": "$15.000",
+              "desc": "Totopos con chile, jalapeños, chorizo, frijol refrito, queso y guacamole."
+            },
+            {
+              "nombre": "Nachos de la casa",
+              "precio": "$24.900",
+              "desc": "Totopos con carne mechada, frijol, queso mozzarella y pico e gallo."
+            },
+            {
+              "nombre": "Nachos con guacamole",
+              "precio": "$12.000"
+            }
+          ]
+        },
+        {
+          "seccion": "Bebidas",
+          "items": [
+            {
+              "nombre": "Gaseosas",
+              "precio": "$5.500"
+            },
+            {
+              "nombre": "Cervezas",
+              "precio": "$8.000"
+            },
+            {
+              "nombre": "Agua",
+              "precio": "$4.000"
+            },
+            {
+              "nombre": "Soda",
+              "precio": "$4.500"
+            },
+            {
+              "nombre": "Mr. Tea",
+              "precio": "$5.500"
+            },
+            {
+              "nombre": "Jugos Hit",
+              "precio": "$5.500"
+            }
+          ]
+        }
+      ] },
     /* Go Papa: logo de Fer (14-dic); falta categoría e IG */
-    { id: "go-papa", nombre: "Go Papa", categoria: "", local: "M-05",
-      ig: "", estado: "abierto", logo: "logos/go-papa.webp", fondo: "#000000",
-      carta: null },
+    { id: "go-papa", nombre: "Go Papa", categoria: "Salchipapas", local: "M-05",
+      ig: "gopapa_", estado: "abierto", logo: "logos/go-papa.webp", fondo: "#000000",
+      carta: [
+        {
+          "seccion": "Para picar",
+          "items": [
+            {
+              "nombre": "Ceviche de chicharrón",
+              "precio": "$14.900",
+              "desc": "Trozos de chicharrón, guacamole y pico de gallo, acompañados de chips de plátano."
+            },
+            {
+              "nombre": "Carantanta, Crunch & Brinchas",
+              "precio": "$14.900",
+              "desc": "Carantanta crocante, hogao tradicional y carne desmechada de res."
+            },
+            {
+              "nombre": "Aros Go Crunch",
+              "precio": "$12.900",
+              "desc": "Aros de cebolla apanados, guacamole, salsa cheddar y salsa BBQ."
+            }
+          ]
+        },
+        {
+          "seccion": "Nuevas y recomendadas",
+          "items": [
+            {
+              "nombre": "La Malcriada",
+              "precio": "$38.900",
+              "desc": "Papa colombiana, salchicha llanera, pollo, tocineta crocante, carne desmechada en salsa picosa, queso fundido, guacamole y maduritos. Coronada con salsa cheddar y miel."
+            },
+            {
+              "nombre": "Choritropical",
+              "precio": "",
+              "desc": "Papa colombiana, salchicha llanera, chorizo coctelero, queso fundido, maduro confitado y guacamole fresco.",
+              "tamanos": [
+                [
+                  "Individual",
+                  "$24.900"
+                ],
+                [
+                  "Grande",
+                  "$39.900"
+                ]
+              ]
+            },
+            {
+              "nombre": "Go Barrio",
+              "precio": "",
+              "desc": "Salchicha tradicional, papa crocante, queso fundido, pollo desmechado, tocineta crujiente y salsa Go Papa.",
+              "tamanos": [
+                [
+                  "Individual",
+                  "$17.900"
+                ],
+                [
+                  "Para 2",
+                  "$29.800"
+                ],
+                [
+                  "Grupal",
+                  "$62.900"
+                ]
+              ]
+            },
+            {
+              "nombre": "Clásica Americana",
+              "precio": "",
+              "desc": "Papas crujientes, salchicha llanera, tocineta ahumada en reducción agridulce de la casa, queso fundido y salsa Go Papa.",
+              "tamanos": [
+                [
+                  "Individual",
+                  "$22.900"
+                ],
+                [
+                  "Para 2",
+                  "$39.900"
+                ]
+              ]
+            },
+            {
+              "nombre": "Costillón Go Papa (grupal)",
+              "precio": "$37.900",
+              "desc": "Costilla de cerdo con panceta crujiente, papas en cascos fritas, guacamole y salsa BBQ."
+            },
+            {
+              "nombre": "Costilla San Luis Go Papa",
+              "precio": "$40.000"
+            }
+          ]
+        },
+        {
+          "seccion": "Salchipapas premium",
+          "items": [
+            {
+              "nombre": "Especial de la casa Go Papa",
+              "precio": "",
+              "desc": "Papas crujientes, salchicha llanera, carne mechada, chicharrón, chorizo, hogao artesanal, huevo de codorniz, queso fundido y salsa Go Papa.",
+              "tamanos": [
+                [
+                  "Individual",
+                  "$32.900"
+                ],
+                [
+                  "Para 2",
+                  "$56.900"
+                ],
+                [
+                  "Grupal",
+                  "$94.900"
+                ]
+              ]
+            },
+            {
+              "nombre": "Montañera BBQ",
+              "precio": "",
+              "desc": "Papas, salchicha llanera, costilla en salsa BBQ, maduro calado, queso fundido y salsa Go Papa.",
+              "tamanos": [
+                [
+                  "Individual",
+                  "$32.900"
+                ],
+                [
+                  "Para 2",
+                  "$54.900"
+                ],
+                [
+                  "Grupal",
+                  "$85.900"
+                ]
+              ]
+            },
+            {
+              "nombre": "La 21",
+              "precio": "",
+              "desc": "Papas, salchicha llanera, chorizo, carne desmechada, guacamole, salsa Go Papa y queso fundido.",
+              "tamanos": [
+                [
+                  "Para 2",
+                  "$51.900"
+                ],
+                [
+                  "Grupal",
+                  "$83.900"
+                ]
+              ]
+            },
+            {
+              "nombre": "Montañera",
+              "precio": "",
+              "desc": "Papas, salchicha llanera, costilla, maduro calado, queso fundido y salsa Go Papa.",
+              "tamanos": [
+                [
+                  "Para 2",
+                  "$51.900"
+                ],
+                [
+                  "Grupal",
+                  "$82.900"
+                ]
+              ]
+            },
+            {
+              "nombre": "Chicken",
+              "precio": "",
+              "desc": "Papas, salchicha, queso, pollo, tocineta ahumada, maíz tierno y dulce y salsa Go Papa.",
+              "tamanos": [
+                [
+                  "Individual",
+                  "$31.900"
+                ],
+                [
+                  "Para 2",
+                  "$52.900"
+                ],
+                [
+                  "Grupal",
+                  "$83.900"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "seccion": "Internacionales",
+          "items": [
+            {
+              "nombre": "La Patrona",
+              "precio": "",
+              "desc": "Papas doradas, salchicha llanera, costilla BBQ, maíz, guacamole, queso fundido y salsa Go Papa.",
+              "tamanos": [
+                [
+                  "Individual",
+                  "$32.900"
+                ],
+                [
+                  "Para 2",
+                  "$54.900"
+                ],
+                [
+                  "Grupal",
+                  "$94.900"
+                ]
+              ]
+            },
+            {
+              "nombre": "La Italiana",
+              "precio": "",
+              "desc": "Papas, salchicha llanera, salami, aderezo napolitano, queso fundido y salsa Go Papa.",
+              "tamanos": [
+                [
+                  "Para 2",
+                  "$39.900"
+                ]
+              ]
+            },
+            {
+              "nombre": "Flamenca",
+              "precio": "",
+              "desc": "Papas doradas, salchicha llanera, chorizo español, jamón serrano, salsa brava con pimentón o paprika, queso fundido y salsa de la casa.",
+              "tamanos": [
+                [
+                  "Para 2",
+                  "$39.900"
+                ]
+              ]
+            },
+            {
+              "nombre": "La Gringa",
+              "precio": "",
+              "desc": "Papas, salchicha llanera, carne desmechada, pico de gallo fresco, salsa roja picante, guacamole, queso fundido y salsa Go Papa.",
+              "tamanos": [
+                [
+                  "Para 2",
+                  "$51.900"
+                ],
+                [
+                  "Grupal",
+                  "$81.900"
+                ]
+              ]
+            },
+            {
+              "nombre": "La Mexa",
+              "precio": "",
+              "desc": "Papas, salchicha llanera, carne desmechada, pico de gallo fresco, salsa roja picante, guacamole, queso fundido y salsa Go Papa.",
+              "tamanos": [
+                [
+                  "Para 2",
+                  "$51.900"
+                ],
+                [
+                  "Grupal",
+                  "$81.900"
+                ]
+              ]
+            },
+            {
+              "nombre": "Hawaiana",
+              "precio": "",
+              "desc": "Papas, salchicha llanera, pollo, tocineta crocante, piña, queso fundido y salsa Go Papa.",
+              "tamanos": [
+                [
+                  "Para 2",
+                  "$51.900"
+                ],
+                [
+                  "Grupal",
+                  "$82.900"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "seccion": "Menú infantil",
+          "items": [
+            {
+              "nombre": "Menú infantil",
+              "precio": "$25.900",
+              "desc": "Papas fritas, salchicha llanera, nuggets de pollo y jugo Hit."
+            }
+          ]
+        },
+        {
+          "seccion": "Adiciones",
+          "items": [
+            {
+              "nombre": "Costilla BBQ (1 unidad)",
+              "precio": "$10.000"
+            },
+            {
+              "nombre": "Carne mechada",
+              "precio": "$10.000"
+            },
+            {
+              "nombre": "Costilla",
+              "precio": "$10.000"
+            },
+            {
+              "nombre": "Salchicha",
+              "precio": "$10.000"
+            },
+            {
+              "nombre": "Pollo",
+              "precio": "$10.000"
+            },
+            {
+              "nombre": "Queso fundido",
+              "precio": "$10.000"
+            },
+            {
+              "nombre": "Nuggets",
+              "precio": "$10.000"
+            },
+            {
+              "nombre": "Pulled pork",
+              "precio": "$10.000"
+            },
+            {
+              "nombre": "Chorizo",
+              "precio": "$10.000"
+            },
+            {
+              "nombre": "Chorizo español",
+              "precio": "$10.000"
+            },
+            {
+              "nombre": "Jamón serrano",
+              "precio": "$10.000"
+            },
+            {
+              "nombre": "Chicharrón",
+              "precio": "$10.000"
+            },
+            {
+              "nombre": "Tocineta",
+              "precio": "$10.000"
+            },
+            {
+              "nombre": "Salami",
+              "precio": "$10.000"
+            },
+            {
+              "nombre": "Papa",
+              "precio": "$8.000"
+            },
+            {
+              "nombre": "Piña calada",
+              "precio": "$8.000"
+            },
+            {
+              "nombre": "Pico de gallo",
+              "precio": "$8.000"
+            },
+            {
+              "nombre": "Guacamole",
+              "precio": "$8.000"
+            },
+            {
+              "nombre": "Maduro calado",
+              "precio": "$8.000"
+            },
+            {
+              "nombre": "Maicitos",
+              "precio": "$8.000"
+            },
+            {
+              "nombre": "Huevos de codorniz",
+              "precio": "$8.000"
+            },
+            {
+              "nombre": "Cebolla crispy",
+              "precio": "$8.000"
+            },
+            {
+              "nombre": "Aros de cebolla",
+              "precio": "$8.000"
+            }
+          ]
+        },
+        {
+          "seccion": "Pa’ tomar",
+          "items": [
+            {
+              "nombre": "Agua",
+              "precio": "$3.500"
+            },
+            {
+              "nombre": "Soda",
+              "precio": "$5.500"
+            },
+            {
+              "nombre": "Hit 200 ml",
+              "precio": "$3.000"
+            },
+            {
+              "nombre": "Hit 400 ml",
+              "precio": "$5.500"
+            },
+            {
+              "nombre": "Hit familiar",
+              "precio": "$9.000"
+            },
+            {
+              "nombre": "Coca-Cola",
+              "precio": "$5.000"
+            },
+            {
+              "nombre": "Coca-Cola Zero",
+              "precio": "$5.000"
+            },
+            {
+              "nombre": "Coca-Cola 1,5 L",
+              "precio": "$10.500"
+            },
+            {
+              "nombre": "Postobón 1,5 L",
+              "precio": "$8.500"
+            },
+            {
+              "nombre": "Coca-Cola 3 L",
+              "precio": "$16.000"
+            },
+            {
+              "nombre": "Limonada de coco",
+              "precio": "$12.000"
+            },
+            {
+              "nombre": "Limonada cerezada",
+              "precio": "$12.000"
+            },
+            {
+              "nombre": "Limonada natural",
+              "precio": "$10.000"
+            },
+            {
+              "nombre": "Michelada Soda",
+              "precio": "$8.000"
+            },
+            {
+              "nombre": "Michelada Poker",
+              "precio": "$8.000"
+            },
+            {
+              "nombre": "Michelada Club",
+              "precio": "$8.000"
+            },
+            {
+              "nombre": "Michelada Corona",
+              "precio": "$10.000"
+            },
+            {
+              "nombre": "Jugos naturales: lulo, mora, mango, maracuyá o guanábana",
+              "precio": "Consultar"
+            }
+          ]
+        }
+      ] },
     { id: "casa-del-perro", nombre: "La Casa del Perro", categoria: "Comidas rápidas", local: "M-06",
       ig: "lacasadelperropopayan", estado: "abierto", logo: "logos/casa-del-perro.webp", fondo: "#1e1c1d",
-      carta: null }
+      carta: [
+        {
+          "seccion": "Perros",
+          "items": [
+            {
+              "nombre": "Sencillo",
+              "precio": "$15.000",
+              "desc": "Salchicha americana, agridulce, queso, ripio."
+            },
+            {
+              "nombre": "Perras",
+              "precio": "$17.000",
+              "desc": "Tocineta, carne desmechada, cebolla en salsa, queso, ripio."
+            },
+            {
+              "nombre": "Sencillo especial",
+              "precio": "$17.500",
+              "desc": "Salchicha americana, ensalada de piña, queso, ripio."
+            },
+            {
+              "nombre": "Choriperro",
+              "precio": "$18.000",
+              "desc": "Chorizo de cerdo, cebolla en salsa, tocineta, queso, ripio."
+            },
+            {
+              "nombre": "Hawaiano",
+              "precio": "$18.500",
+              "desc": "Salchicha americana, piña, jamón, queso."
+            },
+            {
+              "nombre": "Queso",
+              "precio": "$18.500",
+              "desc": "Salchicha americana, doble queso."
+            },
+            {
+              "nombre": "Súper",
+              "precio": "$22.500",
+              "desc": "Salchicha americana, piña, cordero, jamón, queso."
+            },
+            {
+              "nombre": "Tocineta",
+              "precio": "$22.500",
+              "desc": "Salchicha americana, piña, tocineta, queso."
+            },
+            {
+              "nombre": "Pollo",
+              "precio": "$23.000",
+              "desc": "Salchicha americana, piña, pollo desmechado, queso."
+            },
+            {
+              "nombre": "Cordero",
+              "precio": "$23.000",
+              "desc": "Salchicha americana, piña, cordero, queso."
+            },
+            {
+              "nombre": "Jumbo",
+              "precio": "$25.000",
+              "desc": "Salchicha americana, ensalada de piña, tocineta, jamón, queso."
+            },
+            {
+              "nombre": "Especial Casa del Perro",
+              "precio": "$26.000",
+              "desc": "Salchicha americana, ensalada de piña, jamón, cordero, tocineta, queso, ripio."
+            },
+            {
+              "nombre": "Combo (lunes a viernes)",
+              "precio": "$21.000",
+              "desc": "Perro sencillo, papas, gaseosa mini o Hit cajita."
+            }
+          ]
+        },
+        {
+          "seccion": "Hamburguesas",
+          "items": [
+            {
+              "nombre": "Sencilla",
+              "precio": "$16.500",
+              "desc": "Carne, lechuga, tomate, cebolla, agridulce, jamón, queso."
+            },
+            {
+              "nombre": "Especial",
+              "precio": "$20.500",
+              "desc": "Carne, lechuga, tomate, cebolla, agridulce, tocineta, jamón, queso."
+            },
+            {
+              "nombre": "Hawaiana",
+              "precio": "$21.500",
+              "desc": "Carne, tocineta, lechuga, tomate, cebolla, agridulce, piña, jamón, queso."
+            },
+            {
+              "nombre": "Pollo",
+              "precio": "$23.500",
+              "desc": "Hamburguesa de pollo apanada, tocineta, lechuga, tomate, cebolla, jamón, queso."
+            },
+            {
+              "nombre": "Tóxica",
+              "precio": "$26.500",
+              "desc": "Carne, lechuga, tocineta, tomate, cebolla, maíz, queso."
+            },
+            {
+              "nombre": "Caprichosa",
+              "precio": "$26.500",
+              "desc": "Carne, tocineta, lechuga, tomate, cebolla, madurito, queso."
+            },
+            {
+              "nombre": "Coquette",
+              "precio": "$26.500",
+              "desc": "Carne, tocineta, lechuga, tomate, cebolla, aros de cebolla, queso."
+            },
+            {
+              "nombre": "Doble carne",
+              "precio": "$28.500",
+              "desc": "Carne, tocineta, lechuga, tomate, cebolla, agridulce, jamón, queso (doble)."
+            },
+            {
+              "nombre": "Súper especial",
+              "precio": "$28.500",
+              "desc": "Carne, pollo desmechado, tocineta, lechuga, tomate, cebolla, jamón, queso."
+            },
+            {
+              "nombre": "Combo (lunes a viernes)",
+              "precio": "$23.000",
+              "desc": "Hamburguesa sencilla, papas, gaseosa mini o Hit cajita."
+            }
+          ]
+        },
+        {
+          "seccion": "Ármala a tu gusto",
+          "items": [
+            {
+              "nombre": "Carne de la casa",
+              "precio": ""
+            },
+            {
+              "nombre": "Carne smash",
+              "precio": ""
+            },
+            {
+              "nombre": "Dip de tocineta",
+              "precio": ""
+            },
+            {
+              "nombre": "Dip de pimentón",
+              "precio": ""
+            },
+            {
+              "nombre": "Dip de jalapeños",
+              "precio": ""
+            },
+            {
+              "nombre": "Queso doble crema",
+              "precio": ""
+            },
+            {
+              "nombre": "Queso cheddar",
+              "precio": ""
+            }
+          ],
+          "nota": "Opciones para armar su hamburguesa; pregunte el precio en el local."
+        },
+        {
+          "seccion": "Pizzas",
+          "items": [
+            {
+              "nombre": "Napolitana",
+              "precio": "",
+              "desc": "Tomate, orégano, queso.",
+              "tamanos": [
+                [
+                  "Mediana",
+                  "$30.000"
+                ],
+                [
+                  "Grande",
+                  "$50.000"
+                ]
+              ]
+            },
+            {
+              "nombre": "Vegetariana",
+              "precio": "",
+              "desc": "Tomate, orégano, pimentón, champiñones, queso.",
+              "tamanos": [
+                [
+                  "Mediana",
+                  "$30.000"
+                ],
+                [
+                  "Grande",
+                  "$50.000"
+                ]
+              ]
+            },
+            {
+              "nombre": "Hawaiana",
+              "precio": "",
+              "desc": "Jamón, piña, queso.",
+              "tamanos": [
+                [
+                  "Mediana",
+                  "$35.000"
+                ],
+                [
+                  "Grande",
+                  "$54.000"
+                ]
+              ]
+            },
+            {
+              "nombre": "Peperoni",
+              "precio": "",
+              "desc": "Jamón, kabanos, queso.",
+              "tamanos": [
+                [
+                  "Mediana",
+                  "$35.000"
+                ],
+                [
+                  "Grande",
+                  "$54.000"
+                ]
+              ]
+            },
+            {
+              "nombre": "Pollo champiñones",
+              "precio": "",
+              "desc": "Pollo, champiñones, queso.",
+              "tamanos": [
+                [
+                  "Mediana",
+                  "$35.000"
+                ],
+                [
+                  "Grande",
+                  "$54.000"
+                ]
+              ]
+            },
+            {
+              "nombre": "Pollo jamón",
+              "precio": "",
+              "desc": "Pollo, jamón, queso.",
+              "tamanos": [
+                [
+                  "Mediana",
+                  "$35.000"
+                ],
+                [
+                  "Grande",
+                  "$54.000"
+                ]
+              ]
+            },
+            {
+              "nombre": "Madurito tocineta",
+              "precio": "",
+              "desc": "Plátano maduro, tocineta, queso.",
+              "tamanos": [
+                [
+                  "Mediana",
+                  "$35.000"
+                ],
+                [
+                  "Grande",
+                  "$54.000"
+                ]
+              ]
+            },
+            {
+              "nombre": "Maduro, maíz tierno",
+              "precio": "",
+              "desc": "Plátano maduro, maíz tierno, queso.",
+              "tamanos": [
+                [
+                  "Mediana",
+                  "$35.000"
+                ],
+                [
+                  "Grande",
+                  "$54.000"
+                ]
+              ]
+            },
+            {
+              "nombre": "Especial del Perro",
+              "precio": "",
+              "desc": "Kabanos, piña, pollo, jamón, verduras, queso.",
+              "tamanos": [
+                [
+                  "Mediana",
+                  "$42.000"
+                ],
+                [
+                  "Grande",
+                  "$70.000"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "seccion": "Pizzas por porción",
+          "items": [
+            {
+              "nombre": "Hawaiana",
+              "precio": "$7.500",
+              "desc": "Jamón, piña, queso."
+            },
+            {
+              "nombre": "Peperoni",
+              "precio": "$7.500",
+              "desc": "Jamón, kabanos, queso."
+            },
+            {
+              "nombre": "Pollo champiñones",
+              "precio": "$7.500",
+              "desc": "Pollo, champiñones, queso."
+            }
+          ]
+        },
+        {
+          "seccion": "Papas a la francesa o en casco",
+          "items": [
+            {
+              "nombre": "Porción",
+              "precio": "$11.000",
+              "desc": "Papas a la francesa o en casco."
+            },
+            {
+              "nombre": "Salchipapa",
+              "precio": "$12.000",
+              "desc": "Papas a la francesa o en casco con salchicha."
+            },
+            {
+              "nombre": "Papas con cordero",
+              "precio": "$15.000",
+              "desc": "Papas a la francesa o en casco con cordero."
+            },
+            {
+              "nombre": "Salchipapa especial de la casa",
+              "precio": "$23.000",
+              "desc": "Papas a la francesa o en casco con salchicha, chorizo, maíz, queso."
+            },
+            {
+              "nombre": "Salchiyuca especial de la casa",
+              "precio": "$23.000",
+              "desc": "Papas a la francesa, papas casco, yucas, trozos de pollo apanado, maíz, chorizo, salchicha, queso."
+            },
+            {
+              "nombre": "Salchipapa súper especial de la casa",
+              "precio": "$35.000",
+              "desc": "Papas a la francesa o en casco con salchicha, maduro, chorizo, maíz, guacamole, pico de gallo, queso."
+            }
+          ]
+        },
+        {
+          "seccion": "Más",
+          "items": [
+            {
+              "nombre": "Porción de yuca",
+              "precio": "$11.000",
+              "desc": "Yucas fritas."
+            },
+            {
+              "nombre": "Aros de cebolla",
+              "precio": "$11.000",
+              "desc": "Aros de cebolla apanados."
+            },
+            {
+              "nombre": "Combo infantil",
+              "precio": "$16.000",
+              "desc": "Nuggets de pollo, papas, jugo Hit cajita."
+            },
+            {
+              "nombre": "Desgranada mixta",
+              "precio": "$24.000",
+              "desc": "Pollo desgranado, chorizo, jamón, maíz tierno, ripio, queso, lechuga (opcional)."
+            },
+            {
+              "nombre": "Ensalada de atún",
+              "precio": "$15.000",
+              "desc": "Cama de lechuga, atún, tomate, maíz tierno, queso, crutones de pan, vinagreta."
+            },
+            {
+              "nombre": "Ensalada de pollo",
+              "precio": "$15.000",
+              "desc": "Cama de lechuga, pollo desmechado, tomate, piña, queso, crutones de pan, vinagreta."
+            }
+          ]
+        },
+        {
+          "seccion": "Emparedados",
+          "items": [
+            {
+              "nombre": "Vegetariano",
+              "precio": "$15.000",
+              "desc": "Tomate, piña, cebolla, pimentón, queso."
+            },
+            {
+              "nombre": "Jamón y queso",
+              "precio": "$17.000",
+              "desc": "Jamón, queso."
+            },
+            {
+              "nombre": "Hawaiano",
+              "precio": "$19.000",
+              "desc": "Jamón, queso, piña."
+            },
+            {
+              "nombre": "Pollo",
+              "precio": "$24.000",
+              "desc": "Pollo desmechado, tomate, queso."
+            },
+            {
+              "nombre": "Cordero",
+              "precio": "$26.000",
+              "desc": "Cordero, queso."
+            },
+            {
+              "nombre": "Especial",
+              "precio": "$28.000",
+              "desc": "Jamón, cordero, tocineta, salami, queso."
+            },
+            {
+              "nombre": "Especial Casa del Perro",
+              "precio": "$32.000",
+              "desc": "Jamón, cordero, tocineta, salami, pollo, queso."
+            }
+          ]
+        },
+        {
+          "seccion": "Emparedados junior",
+          "items": [
+            {
+              "nombre": "Vegetariano",
+              "precio": "$12.000",
+              "desc": "Tomate, piña, cebolla, pimentón, queso."
+            },
+            {
+              "nombre": "Jamón y queso",
+              "precio": "$13.500",
+              "desc": "Jamón, queso."
+            },
+            {
+              "nombre": "Hawaiano",
+              "precio": "$15.000",
+              "desc": "Jamón, queso, piña."
+            },
+            {
+              "nombre": "Pollo",
+              "precio": "$16.000",
+              "desc": "Pollo desmechado, tomate, queso."
+            },
+            {
+              "nombre": "Cordero",
+              "precio": "$28.000",
+              "desc": "Cordero, queso."
+            },
+            {
+              "nombre": "Especial",
+              "precio": "$19.000",
+              "desc": "Jamón, cordero, tocineta, salami, queso."
+            },
+            {
+              "nombre": "Especial Casa del Perro",
+              "precio": "$22.000",
+              "desc": "Jamón, cordero, tocineta, salami, pollo, queso."
+            }
+          ]
+        },
+        {
+          "seccion": "Adiciones",
+          "items": [
+            {
+              "nombre": "Piña",
+              "precio": "$4.000"
+            },
+            {
+              "nombre": "Verduras",
+              "precio": "$4.000"
+            },
+            {
+              "nombre": "Queso",
+              "precio": "$4.500"
+            },
+            {
+              "nombre": "Jamón",
+              "precio": "$4.500"
+            },
+            {
+              "nombre": "Carne",
+              "precio": "$4.500"
+            },
+            {
+              "nombre": "Tocineta",
+              "precio": "$5.000"
+            },
+            {
+              "nombre": "Maíz tierno",
+              "precio": "$5.000"
+            },
+            {
+              "nombre": "Champiñones",
+              "precio": "$5.000"
+            },
+            {
+              "nombre": "Carne desmechada",
+              "precio": "$6.000"
+            },
+            {
+              "nombre": "Cordero",
+              "precio": "$6.000"
+            },
+            {
+              "nombre": "Pollo",
+              "precio": "$6.000"
+            }
+          ]
+        },
+        {
+          "seccion": "Bebidas",
+          "items": [
+            {
+              "nombre": "Gaseosa 400 ml",
+              "precio": "$5.500"
+            },
+            {
+              "nombre": "Gaseosa 1,5 L",
+              "precio": "$9.000"
+            },
+            {
+              "nombre": "Soda personal",
+              "precio": "$4.500"
+            },
+            {
+              "nombre": "Té limón / durazno",
+              "precio": "$5.500"
+            },
+            {
+              "nombre": "Botella de agua / gas",
+              "precio": "$4.000"
+            },
+            {
+              "nombre": "Hit 500 ml",
+              "precio": "$5.500"
+            },
+            {
+              "nombre": "Hit en caja 1 L",
+              "precio": "$7.500"
+            },
+            {
+              "nombre": "Limonada natural",
+              "precio": "$8.000"
+            },
+            {
+              "nombre": "Limonada de coco",
+              "precio": "$11.000"
+            },
+            {
+              "nombre": "Limonada cerezada",
+              "precio": "$11.000"
+            },
+            {
+              "nombre": "Limonada hierbabuena",
+              "precio": "$11.000"
+            },
+            {
+              "nombre": "Limonada de sandía",
+              "precio": "$11.000"
+            },
+            {
+              "nombre": "Jugos en agua (maracuyá, mango, mora, lulo)",
+              "precio": "$8.000"
+            },
+            {
+              "nombre": "Jugos en leche (maracuyá, mango, mora, lulo)",
+              "precio": "$9.000"
+            },
+            {
+              "nombre": "Malteada (Oreo, chocolate, fresa)",
+              "precio": "$12.000"
+            },
+            {
+              "nombre": "Sodas saborizadas (frutos rojos, naranja piña, maracuyá, hierbabuena)",
+              "precio": "$12.000"
+            }
+          ]
+        },
+        {
+          "seccion": "Cervezas",
+          "items": [
+            {
+              "nombre": "Nacionales (Águila Light, Poker, Club Dorada)",
+              "precio": "$8.000"
+            },
+            {
+              "nombre": "Importadas (Heineken, Budweiser, Corona, Stella)",
+              "precio": "$10.000"
+            },
+            {
+              "nombre": "Michelada (sal y limón, sal pimienta, tajín)",
+              "precio": "$3.000"
+            }
+          ]
+        }
+      ] }
   ]
 };
 

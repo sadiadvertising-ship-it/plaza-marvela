@@ -63,8 +63,11 @@ function abrir(id, { volar } = {}) {
   if (m.estado === "proximamente") {
     cuerpo = `<p class="aviso">${esc(m.nombre)} está montando su local en MarVela. Todavía no está vendiendo.</p>`;
   } else if (Array.isArray(m.carta) && m.carta.length) {
-    cuerpo = m.carta.map((s) => `<section class="sec"><h3>${esc(s.seccion)}</h3><ul>` +
-      s.items.map((it) => `<li><div class="it"><span class="it__n">${esc(it.nombre)}</span><span class="it__p">${esc(it.precio)}</span></div>${it.desc ? `<p>${esc(it.desc)}</p>` : ""}</li>`).join("") +
+    const tam = (it) => it.tamanos ? `<div class="tam">${it.tamanos.map(([n, v]) => `<span>${esc(n)} <b>${esc(v)}</b></span>`).join("")}</div>` : "";
+    /* atajos a las secciones cuando la carta es larga */
+    const atajos = m.carta.length > 3 ? `<nav class="atajos">${m.carta.map((s, i) => `<button type="button" data-sec="${i}">${esc(s.seccion)}</button>`).join("")}</nav>` : "";
+    cuerpo = atajos + m.carta.map((s, i) => `<section class="sec" id="sec-${i}"><h3>${esc(s.seccion)}</h3>${s.nota ? `<p class="sec__nota">${esc(s.nota)}</p>` : ""}<ul>` +
+      s.items.map((it) => `<li><div class="it"><span class="it__n">${esc(it.nombre)}</span>${it.precio ? `<span class="it__p">${esc(it.precio)}</span>` : ""}</div>${it.desc ? `<p>${esc(it.desc)}</p>` : ""}${tam(it)}</li>`).join("") +
       `</ul></section>`).join("");
   } else {
     cuerpo = `<p class="aviso">Estamos subiendo la carta de ${esc(m.nombre)}.${m.ig ? " Mientras tanto, vea sus platos en Instagram." : ""}</p>`;
@@ -92,6 +95,12 @@ function cerrar() {
   if (mapa) mapa.resaltar(null);
 }
 document.getElementById("cerrar").addEventListener("click", cerrar);
+hojaCont.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-sec]"); if (!b) return;
+  const panel = hoja.querySelector(".h-panel"), sec = document.getElementById("sec-" + b.dataset.sec);
+  const nav = hojaCont.querySelector(".atajos");
+  panel.scrollTo({ top: sec.offsetTop - (nav ? nav.offsetHeight : 0) - 8, behavior: "smooth" });
+});
 hoja.addEventListener("click", (e) => { if (e.target === hoja) cerrar(); });
 addEventListener("keydown", (e) => { if (e.key === "Escape") cerrar(); });
 
@@ -102,6 +111,10 @@ try { mapa = crearMapa3D(caja); } catch (err) { console.warn("Sin 3D:", err); ma
 
 const inicial = location.hash.slice(1);
 if (inicial && D.marcas.some((m) => m.id === inicial)) setTimeout(() => abrir(inicial, { volar: true }), 350);
+addEventListener("hashchange", () => {
+  const id = location.hash.slice(1);
+  if (id && id !== abierta && D.marcas.some((m) => m.id === id)) abrir(id, { volar: true });
+});
 
 /* ======================================================================= 3D */
 function crearMapa3D(el) {
