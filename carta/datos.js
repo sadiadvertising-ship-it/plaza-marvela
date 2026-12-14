@@ -751,17 +751,20 @@ window.MARVELA = {
             {
               "nombre": "Ceviche de chicharrón",
               "precio": "$14.900",
-              "desc": "Trozos de chicharrón, guacamole y pico de gallo, acompañados de chips de plátano."
+              "desc": "Trozos de chicharrón, guacamole y pico de gallo, acompañados de chips de plátano.",
+              "foto": "fotos/go-papa/ceviche-chicharron.webp"
             },
             {
               "nombre": "Carantanta, Crunch & Brinchas",
               "precio": "$14.900",
-              "desc": "Carantanta crocante, hogao tradicional y carne desmechada de res."
+              "desc": "Carantanta crocante, hogao tradicional y carne desmechada de res.",
+              "foto": "fotos/go-papa/carantanta.webp"
             },
             {
               "nombre": "Aros Go Crunch",
               "precio": "$12.900",
-              "desc": "Aros de cebolla apanados, guacamole, salsa cheddar y salsa BBQ."
+              "desc": "Aros de cebolla apanados, guacamole, salsa cheddar y salsa BBQ.",
+              "foto": "fotos/go-papa/aros-go-crunch.webp"
             }
           ]
         },
@@ -771,7 +774,8 @@ window.MARVELA = {
             {
               "nombre": "La Malcriada",
               "precio": "$38.900",
-              "desc": "Papa colombiana, salchicha llanera, pollo, tocineta crocante, carne desmechada en salsa picosa, queso fundido, guacamole y maduritos. Coronada con salsa cheddar y miel."
+              "desc": "Papa colombiana, salchicha llanera, pollo, tocineta crocante, carne desmechada en salsa picosa, queso fundido, guacamole y maduritos. Coronada con salsa cheddar y miel.",
+              "foto": "fotos/go-papa/la-malcriada.webp"
             },
             {
               "nombre": "Choritropical",
@@ -786,7 +790,8 @@ window.MARVELA = {
                   "Grande",
                   "$39.900"
                 ]
-              ]
+              ],
+              "foto": "fotos/go-papa/choritropical.webp"
             },
             {
               "nombre": "Go Barrio",
@@ -805,7 +810,8 @@ window.MARVELA = {
                   "Grupal",
                   "$62.900"
                 ]
-              ]
+              ],
+              "foto": "fotos/go-papa/go-barrio.webp"
             },
             {
               "nombre": "Clásica Americana",
@@ -820,16 +826,19 @@ window.MARVELA = {
                   "Para 2",
                   "$39.900"
                 ]
-              ]
+              ],
+              "foto": "fotos/go-papa/clasica-americana.webp"
             },
             {
               "nombre": "Costillón Go Papa (grupal)",
               "precio": "$37.900",
-              "desc": "Costilla de cerdo con panceta crujiente, papas en cascos fritas, guacamole y salsa BBQ."
+              "desc": "Costilla de cerdo con panceta crujiente, papas en cascos fritas, guacamole y salsa BBQ.",
+              "foto": "fotos/go-papa/costillon.webp"
             },
             {
               "nombre": "Costilla San Luis Go Papa",
-              "precio": "$40.000"
+              "precio": "$40.000",
+              "foto": "fotos/go-papa/costilla-san-luis.webp"
             }
           ]
         },
@@ -853,7 +862,8 @@ window.MARVELA = {
                   "Grupal",
                   "$94.900"
                 ]
-              ]
+              ],
+              "foto": "fotos/go-papa/especial-go-papa.webp"
             },
             {
               "nombre": "Montañera BBQ",
@@ -872,7 +882,8 @@ window.MARVELA = {
                   "Grupal",
                   "$85.900"
                 ]
-              ]
+              ],
+              "foto": "fotos/go-papa/montanera-bbq.webp"
             },
             {
               "nombre": "La 21",
@@ -887,7 +898,8 @@ window.MARVELA = {
                   "Grupal",
                   "$83.900"
                 ]
-              ]
+              ],
+              "foto": "fotos/go-papa/la-21.webp"
             },
             {
               "nombre": "Montañera",
@@ -902,7 +914,8 @@ window.MARVELA = {
                   "Grupal",
                   "$82.900"
                 ]
-              ]
+              ],
+              "foto": "fotos/go-papa/montanera.webp"
             },
             {
               "nombre": "Chicken",
@@ -921,7 +934,8 @@ window.MARVELA = {
                   "Grupal",
                   "$83.900"
                 ]
-              ]
+              ],
+              "foto": "fotos/go-papa/chicken.webp"
             }
           ]
         },
@@ -945,7 +959,8 @@ window.MARVELA = {
                   "Grupal",
                   "$94.900"
                 ]
-              ]
+              ],
+              "foto": "fotos/go-papa/la-patrona.webp"
             },
             {
               "nombre": "La Italiana",
@@ -956,7 +971,8 @@ window.MARVELA = {
                   "Para 2",
                   "$39.900"
                 ]
-              ]
+              ],
+              "foto": "fotos/go-papa/la-italiana.webp"
             },
             {
               "nombre": "Flamenca",
@@ -967,7 +983,8 @@ window.MARVELA = {
                   "Para 2",
                   "$39.900"
                 ]
-              ]
+              ],
+              "foto": "fotos/go-papa/flamenca.webp"
             },
             {
               "nombre": "La Gringa",
@@ -982,7 +999,8 @@ window.MARVELA = {
                   "Grupal",
                   "$81.900"
                 ]
-              ]
+              ],
+              "foto": "fotos/go-papa/la-gringa.webp"
             },
             {
               "nombre": "La Mexa",
@@ -997,7 +1015,8 @@ window.MARVELA = {
                   "Grupal",
                   "$81.900"
                 ]
-              ]
+              ],
+              "foto": "fotos/go-papa/la-mexa.webp"
             },
             {
               "nombre": "Hawaiana",
@@ -1012,7 +1031,8 @@ window.MARVELA = {
                   "Grupal",
                   "$82.900"
                 ]
-              ]
+              ],
+              "foto": "fotos/go-papa/hawaiana.webp"
             }
           ]
         },
@@ -1850,7 +1870,7 @@ window.PLANO = {
     {nombre:"Oficina", x:490, y:405, w:166, h:100},
     {nombre:"Admón.",  x:490, y:512, w:166, h:123},
     {nombre:"Tarima",  x:497, y:648, w:159, h:72},
-    {nombre:"Baños",   x:664, y:512, w:166, h:135}
+    {nombre:"Baños",   x:664, y:512, w:166, h:135, etiqueta:true}   /* funcionan (Diego, 14-dic) */
   ],
   decks: [
     {x:566,y:181,w:92,h:155},{x:900,y:181,w:82,h:155},
