@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Las cocinas de Plaza MarVela · Cartas</title>
+<meta name="description" content="Mapa de Plaza MarVela en Popayán: toque una cocina y vea su carta.">
+<meta name="theme-color" content="#3C3D37">
+<meta property="og:title" content="Las cocinas de Plaza MarVela">
+<meta property="og:description" content="Toque una cocina en el mapa y vea su carta.">
+<meta property="og:image" content="https://plaza-marvela.vercel.app/og.jpg">
+<link rel="icon" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1D1D19; --slate:#3C3D37; --bone:#F4EFE4; --bone-2:#E9E3D6; --line:rgba(29,29,25,.13);
+  --gold:#B8954F; --gold-lt:#E3CB8C;
+  --serif:"Libre Caslon Text",Georgia,serif; --sans:"Montserrat",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bone);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block}
+
+/* franja superior */
+.top{background:var(--slate);display:flex;align-items:center;justify-content:space-between;padding:10px 16px;padding-top:max(10px,env(safe-area-inset-top))}
+.top img{height:34px;width:auto}
+.top a{color:var(--gold-lt);font-size:13px;text-decoration:none;font-weight:500}
+
+/* mapa */
+.mapa{position:relative;height:58svh;min-height:330px;max-height:640px;background:#e9e3d6;overflow:hidden;touch-action:none}
+.mapa canvas{display:block;width:100%;height:100%;outline:none}
+.mapa:not(.listo)::after{content:"Cargando el mapa…";position:absolute;inset:0;display:grid;place-items:center;color:#8b8471;font-size:14px}
+.titulo{padding:14px 16px 12px;background:var(--bone);border-bottom:1px solid var(--line)}
+.titulo h1{font-family:var(--serif);font-weight:400;font-size:25px;line-height:1.05;color:var(--slate)}
+.titulo p{font-size:13px;color:#6f685a;margin-top:3px}
+.recentrar{position:absolute;right:12px;top:12px;z-index:3;background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:500}
+.ayuda{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:3;background:rgba(29,29,25,.82);color:#fff;border-radius:999px;padding:8px 14px;font-size:12.5px;white-space:nowrap;transition:opacity .5s;pointer-events:none}
+.ayuda.fuera{opacity:0}
+
+.capa{position:absolute;inset:0;pointer-events:none;z-index:2}
+.capa>*{position:absolute;left:0;top:0;will-change:transform}
+.pin{pointer-events:auto;display:flex;flex-direction:column;align-items:center;gap:3px;padding:0 0 9px}
+.pin__logo{width:46px;height:46px;border-radius:50%;overflow:hidden;display:grid;place-items:center;border:2px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.28);transition:transform .2s}
+.pin__logo img{width:86%;height:86%;object-fit:contain}
+.pin__n{background:var(--ink);color:#fff;font-size:11px;font-weight:600;padding:2px 7px;border-radius:4px;white-space:nowrap}
+.pin::after{content:"";position:absolute;bottom:0;left:50%;width:2px;height:9px;background:var(--ink);transform:translateX(-50%)}
+.pin--sel .pin__logo{transform:scale(1.18);border-color:var(--gold)}
+.pin--sel .pin__n{background:var(--gold)}
+.rot{font-size:11px;color:#5f594c;font-weight:600;background:rgba(244,239,228,.85);padding:1px 6px;border-radius:3px;white-space:nowrap}
+.rot--suave{background:none;color:#8b8471;font-weight:500}
+
+/* 2D de respaldo */
+.plano2d{width:100%;height:100%;padding:10px}
+.p-lote{fill:#FAF8F2;stroke:#B3A88E;stroke-width:3}.p-vec{fill:#E4DED0}.p-verde{fill:#DCE4CD}.p-deck{fill:#DED0B4}
+.p-casa{fill:#F1EBDE;stroke:#9A907A;stroke-width:3.5}.p-serv{fill:#EDE7DB;stroke:#CFC5B0;stroke-width:2}
+.p-libre{fill:#E7E0D1;stroke:#CFC5B0;stroke-width:2}.p-ocu{fill:#C9A15A;stroke:#8f6f33;stroke-width:3}
+.p-marca{cursor:pointer}.p-marca text{font:600 26px var(--sans);fill:#1D1D19}.p-marca.sel .p-ocu{fill:#E3CB8C}
+
+/* lista */
+.cocinas{padding:26px 16px 10px;max-width:640px;margin:0 auto}
+.cocinas h2{font-family:var(--serif);font-weight:400;font-size:24px;color:var(--slate)}
+.cocinas>p{color:#6f685a;font-size:13.5px;margin-top:4px}
+.lista{list-style:none;margin-top:16px;border-top:1px solid var(--line)}
+.fila{width:100%;display:flex;align-items:center;gap:14px;padding:12px 2px;border-bottom:1px solid var(--line);text-align:left}
+.fila:active{background:var(--bone-2)}
+.fila__logo{flex:none;width:64px;height:64px;border-radius:12px;overflow:hidden;display:grid;place-items:center;border:1px solid var(--line)}
+.fila__logo img{width:84%;height:84%;object-fit:contain}
+.fila__txt{flex:1;min-width:0}
+.fila__txt strong{display:block;font-family:var(--serif);font-weight:700;font-size:17px;line-height:1.2}
+.fila__txt span{display:block;font-size:13px;color:#6f685a;margin-top:2px}
+.chip{flex:none;font-size:11px;font-weight:600;color:#7a5f2a;background:#f1e4c4;border-radius:999px;padding:3px 9px}
+.fila__ir{flex:none;font-size:26px;color:#b3a88e;line-height:1}
+
+/* pie */
+.pie{background:var(--ink);color:#d9d3c5;margin-top:34px;padding:28px 16px calc(28px + env(safe-area-inset-bottom));font-size:13.5px}
+.pie div{max-width:640px;margin:0 auto}
+.pie img{height:30px;width:auto;margin-bottom:14px}
+.pie a{color:var(--gold-lt)}
+.pie p+p{margin-top:6px}
+
+/* hoja de la carta */
+.hoja{position:fixed;inset:0;z-index:20;background:rgba(20,20,17,0);transition:background .25s}
+.hoja.on{background:rgba(20,20,17,.45)}
+.h-panel{position:absolute;left:0;right:0;bottom:0;max-height:86svh;overflow:auto;-webkit-overflow-scrolling:touch;background:var(--bone);border-radius:18px 18px 0 0;padding:10px 18px calc(22px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .26s cubic-bezier(.2,.8,.2,1);max-width:680px;margin:0 auto}
+.hoja.on .h-panel{transform:none}
+.h-asa{width:40px;height:4px;border-radius:2px;background:#cfc5b0;margin:0 auto 6px}
+.cerrar{position:sticky;top:0;float:right;width:36px;height:36px;border-radius:50%;background:#fff;border:1px solid var(--line);font-size:20px;line-height:1;z-index:1}
+.h-cab{display:flex;align-items:center;gap:14px;margin:8px 0 16px}
+.h-logo{flex:none;width:76px;height:76px;border-radius:14px;overflow:hidden;display:grid;place-items:center;border:1px solid var(--line)}
+.h-logo img{width:86%;height:86%;object-fit:contain}
+.h-cab h2{font-family:var(--serif);font-weight:700;font-size:22px;line-height:1.15;padding-right:40px}
+.h-cab p{font-size:13px;color:#6f685a;margin-top:3px}
+.aviso{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14.5px}
+.sec{margin-top:18px}
+.sec h3{font-family:var(--serif);font-weight:400;font-size:19px;color:var(--slate);padding-bottom:6px;border-bottom:1px solid var(--gold)}
+.sec ul{list-style:none}
+.sec li{padding:10px 0;border-bottom:1px solid var(--line)}
+.it{display:flex;align-items:baseline;gap:10px}
+.it__n{flex:1;font-weight:600}
+.it__p{font-weight:600;color:#7a5f2a;white-space:nowrap}
+.sec li p{font-size:13px;color:#6f685a;margin-top:2px}
+.h-acc{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 16px;border-radius:10px;font-weight:600;font-size:14px;text-decoration:none}
+.btn--claro{background:var(--slate);color:#fff}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <img src="logos/marvela-blanco.webp" alt="Plaza MarVela" width="75" height="34">
+  <a href="https://instagram.com/marvelaplaza" target="_blank" rel="noopener">@marvelaplaza</a>
+</header>
+
+<main>
+  <div class="titulo"><h1>Las cocinas</h1><p>Toque una cocina en el mapa para ver su carta</p></div>
+  <div class="mapa" id="mapa">
+    <button class="recentrar" id="recentrar" type="button">Ver toda la plaza</button>
+    <div class="ayuda" id="ayuda">Gire el mapa con un dedo · acerque con dos</div>
+  </div>
+
+  <section class="cocinas" aria-labelledby="t-cocinas">
+    <h2 id="t-cocinas">Quién cocina en MarVela</h2>
+    <p>Toque una marca para ver su carta y dónde queda.</p>
+    <ul class="lista" id="lista"></ul>
+  </section>
+</main>
+
+<footer class="pie">
+  <div>
+    <img src="logos/marvela-blanco.webp" alt="Plaza MarVela" width="66" height="30">
+    <p id="pie-dir"></p>
+    <p>WhatsApp <a id="pie-wa" href="#"></a> · Instagram <a id="pie-ig" href="#"></a></p>
+  </div>
+</footer>
+
+<div class="hoja" id="hoja" hidden>
+  <div class="h-panel" role="dialog" aria-modal="true" aria-label="Carta">
+    <div class="h-asa"></div>
+    <button class="cerrar" id="cerrar" type="button" aria-label="Cerrar">×</button>
+    <div id="hoja-cont"></div>
+  </div>
+</div>
+
+<script src="datos.js"></script>
+<script>
+  (function(){var D=window.MARVELA;
+    document.getElementById("pie-dir").textContent=D.direccion;
+    var wa=document.getElementById("pie-wa");wa.textContent=D.whatsappTxt;wa.href="https://wa.me/"+D.whatsapp;
+    var ig=document.getElementById("pie-ig");ig.textContent="@"+D.instagram;ig.href="https://instagram.com/"+D.instagram;
+  })();
+</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
