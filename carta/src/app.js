@@ -6,7 +6,7 @@ import {
   WebGLRenderer, Scene, PerspectiveCamera, Color, Fog, HemisphereLight, DirectionalLight,
   Mesh, Group, BoxGeometry, CylinderGeometry, IcosahedronGeometry, ExtrudeGeometry, Shape,
   MeshLambertMaterial, CanvasTexture, RepeatWrapping, SRGBColorSpace, Vector3, Vector2,
-  Raycaster, PCFSoftShadowMap, PlaneGeometry
+  Raycaster, PCFShadowMap, PlaneGeometry
 } from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 
@@ -22,10 +22,10 @@ const localPorId = Object.fromEntries(P.locales.map((l) => [l.id, l]));
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 function donde(l) {
   if (!l) return "";
-  if (l.forma === "contenedor") return "Contenedor " + l.id + " · costado " + l.tipo.split("costado ")[1];
+  if (l.forma === "contenedor") return "Contenedor del costado " + l.tipo.split("costado ")[1];
   if (l.forma === "cocina") return "Cocinas del costado norte";
   if (l.forma === "terraza") return "Terraza norte";
-  return "Dentro de la casa · " + l.id;
+  return "Dentro de la casa";
 }
 
 /* ---------------------------------------------------------------- lista */
@@ -60,7 +60,7 @@ function abrir(id, { volar } = {}) {
       s.items.map((it) => `<li><div class="it"><span class="it__n">${esc(it.nombre)}</span><span class="it__p">${esc(it.precio)}</span></div>${it.desc ? `<p>${esc(it.desc)}</p>` : ""}</li>`).join("") +
       `</ul></section>`).join("");
   } else {
-    cuerpo = `<p class="aviso">Estamos subiendo la carta de ${esc(m.nombre)}. Mientras tanto, pídala en el local${m.ig ? " o vea sus platos en Instagram" : ""}.</p>`;
+    cuerpo = `<p class="aviso">Estamos subiendo la carta de ${esc(m.nombre)}.${m.ig ? " Mientras tanto, vea sus platos en Instagram." : ""}</p>`;
   }
   hojaCont.innerHTML = `
     <div class="h-cab">
@@ -105,7 +105,7 @@ function crearMapa3D(el) {
   const renderer = new WebGLRenderer({ antialias: true, powerPreference: "low-power" });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = PCFSoftShadowMap;
+  renderer.shadowMap.type = PCFShadowMap;
   renderer.outputColorSpace = SRGBColorSpace;
   el.prepend(renderer.domElement);
 
@@ -277,7 +277,9 @@ function crearMapa3D(el) {
   const ray = new Raycaster(), v2 = new Vector2();
   let ini = null;
   renderer.domElement.addEventListener("pointerdown", (e) => { ini = [e.clientX, e.clientY]; ocultarAyuda(); vuelo = null; });
-  renderer.domElement.addEventListener("pointerup", (e) => {
+  /* se abre con "click" y no con "pointerup": en celular, el click que el navegador
+     dispara después del toque caería sobre el fondo de la hoja recién abierta y la cerraría */
+  renderer.domElement.addEventListener("click", (e) => {
     if (!ini || Math.hypot(e.clientX - ini[0], e.clientY - ini[1]) > 6) return;
     const r = renderer.domElement.getBoundingClientRect();
     v2.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
@@ -362,6 +364,15 @@ function crearMapa3D(el) {
       fromP: camera.position.clone(), toP: vista0.target.clone().addScaledVector(vista0.dir, dist0) };
     pedir();
   });
+
+  /* solo para pruebas automáticas: ?debug expone dónde cae cada local en pantalla */
+  if (new URLSearchParams(location.search).has("debug")) {
+    window.__proyectar = (id) => {
+      const q = anclas[id].clone(); q.y = 1.2; q.project(camera);
+      const r = renderer.domElement.getBoundingClientRect();
+      return [r.left + ((q.x + 1) / 2) * r.width, r.top + ((1 - q.y) / 2) * r.height];
+    };
+  }
 
   pedir();
   el.classList.add("listo");
